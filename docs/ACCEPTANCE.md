@@ -20,7 +20,7 @@
 | 3. 渲染、透明命中、拖动、持久化 | 通过（无可截图） | 安装后的 Client 真实回报 `hitReady=true` 且生成 CSS `clip-path`（例如 62 个矩形、1968 字符路径）；20 次 `elementFromPoint` 检查中，不透明区中心 20/20 命中桌宠命中层，透明角落 0/20 命中桌宠层而命中下层 DSH 元素。拖动期间坐标连续更新，重载后恢复到最后一次松手坐标（117, 376）。`mask.test.mjs` 覆盖矩形合并与降级路径。 |
 | 4. 会话状态与调度 | 通过，少量路径仅单测 | 真实事件流中观察到 `thinking`、`tool`、`waiting`；宿主状态机日志到 `tool → thinking` 与工具防抖；SSE 在插件重载后关闭并由 EventSource 自动重连，重连后收到新阶段。`done` / `failed`、用户中止、并发活动取消停留、待确认轮询由 `activity.test.mjs` 与 `dsh-activity.test.mjs` 验证；本轮会话没有结束时窗口，未在真实页面观察 `done/failed`。 |
 | 5. 交互与设置 | 通过，设置面板未截图 | 真实 Client 回报中观察到 `greet / click / pat / sleep / wake` 姿态组、气泡出现与过期、右键菜单状态；`sleep` 后切到睡眠图，`wake` 后回阶段组。设置 slot `night-sky-pet-settings` active；`settings.test.mjs` 验证范围钳制、持久化、通知和重置。设置面板的视觉排版、键盘 Tab 顺序与明暗主题对照未截图验证。 |
-| 6. 测试、文档、打包 | 通过（视觉限制见上） | `node --test tests/*.test.mjs`：41 项通过、0 失败。README、DESIGN、ACCEPTANCE、LICENSE、NOTICE 完成；源素材没有改动；可分发 zip 已生成于 workspace 根目录（`dsh-pet-night-sky-0.1.0.zip`，含 35 张原图和源码/测试，不含 node_modules）。 |
+| 6. 测试、文档、打包 | 通过（视觉限制见上） | `node --test tests/*.test.mjs`：43 项通过、0 失败。README、DESIGN、ACCEPTANCE、LICENSE、NOTICE 完成；源素材没有改动；可分发 zip 已生成于 workspace 根目录（`dsh-pet-night-sky-0.1.0.zip`，含 35 张原图和源码/测试，不含 node_modules）。 |
 
 ## 已修复的真机问题
 
@@ -49,7 +49,7 @@
 
 补强完成后已再次禁用/启用插件取得真实 Client 状态回报：`OverlayRoot` 回报
 `visible: true`，`ActivePet` 成功挂载并回报 `hitReady: true`、`poseError: false`，
-新 hook 没有导致渲染崩溃；自动测试为 41 项通过。
+新 hook 没有导致渲染崩溃；自动测试为 43 项通过。
 
 ## 后续修复：切换姿态时的透字闪烁
 
@@ -73,7 +73,7 @@
 - 设置值即时生效并持久化；旧版 localStorage 没有该字段时，sanitize 会自动补上默认
   20%。调高终点可减少切换中段透出页面文字，但上一张姿态残影更明显。
 - `tests/transition.test.mjs` 与 `settings.test.mjs` 覆盖终点变量、残留层、设置范围
-  和默认值。完整测试为 41 项通过。
+  和默认值。完整测试为 43 项通过。
 
 ## 桌面独立窗口（新功能）
 
@@ -98,7 +98,7 @@
 
 ### 实测结果
 
-- 41 项自动测试通过，新增桌面会话测试覆盖：token 错误 404、额外路径 404、桌面
+- 43 项自动测试通过，新增桌面会话测试覆盖：token 错误 404、额外路径 404、桌面
   bundle 200 且包含 `nightSkyPetDesktop`、控制 API 的 GET/POST 以及设置透传。
 - 通过 `scripts/desktop-smoke.mjs` 在 macOS 实际启动 Electron 43.3.0 辅助窗口
   （需要让 bash 离开 workspace-write 沙箱，因为 Chromium 需要初始化它自己的沙箱）：
