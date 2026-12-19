@@ -325,6 +325,7 @@ function DesktopModeControl({ t, settings, update }) {
   else if (status !== null && !status.supported) statusText = t('settings.desktopUnsupported')
   else if (status?.error) statusText = t('settings.desktopFailed')
   else if (running) statusText = t('settings.desktopRunning')
+  else if (settings.desktopMode && status?.lastExit) statusText = t('settings.desktopFailed')
   else if (!settings.visible) statusText = t('hiddenNotice')
   else if (settings.desktopMode) statusText = t('settings.desktopStarting')
   else statusText = t('settings.desktopStopped')
