@@ -4,6 +4,11 @@
 包名：`dsh-pet-night-sky`  
 版本：`0.1.0`
 
+当前状态（2026-12-19）：公开仓库已创建并推送，About description / homepage 与
+topics 已设置；dsh-market 收录 PR 已打开：
+<https://github.com/awesome-dsh-plugin/awesome-dsh-plugin/pull/24507>。
+该 PR 在仓库创建满 24 小时前会被 age gate 挡住，检查会在达标后自动重跑。
+
 ## 已准备的公开资源
 
 - GitHub topic：`dsh-plugin`（以及 `dsh`、`desktop-pet` 等发现用标签）
@@ -81,7 +86,7 @@ npm publish --access public
 - [x] README 安装命令与截图
 - [x] 43 项测试通过，构建产物同步
 - [x] 本地 main 分支提交
-- [ ] 创建公开 GitHub 仓库并推送（等待本机 GitHub 授权）
-- [ ] 给仓库设置 description、topics
-- [ ] 提交 awesome-dsh-plugin registry PR（仓库满 1 天后 check 才会通过）
+- [x] 创建公开 GitHub 仓库并推送
+- [x] 给仓库设置 description、topics
+- [x] 提交 awesome-dsh-plugin registry PR #24507（仓库满 1 天后 check 会自动通过）
 - [ ] 视需要发布 npm / 提交其他渠道

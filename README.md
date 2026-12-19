@@ -130,6 +130,7 @@ node scripts/desktop-smoke.mjs /tmp/nsp-desktop-window.png
 改 `scripts/build-manifest.mjs` 里的分组/英文名，再运行构建。
 
 本次安装实测、已修复问题和未验证项见 [`docs/ACCEPTANCE.md`](./docs/ACCEPTANCE.md)。
+其他可投递的 DSH 插件市场和上架要求见 [`docs/PUBLISHING.md`](./docs/PUBLISHING.md)。
 
 ## 宿主接口
 
