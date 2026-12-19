@@ -30,6 +30,7 @@ test('settings are sanitized and ranges are clamped', () => {
     unknown: true,
   })
   assert.equal(value.visible, true)
+  assert.equal(value.desktopMode, true)
   assert.equal(value.size, 520)
   assert.equal(value.idleEverySec, 8)
   assert.equal(value.fidgetEverySec, 240)
@@ -54,6 +55,14 @@ test('existing stored settings receive the new fade endpoint default', () => {
   assert.equal(settings.size, 360)
   assert.equal(settings.bubbles, false)
   assert.equal(settings.oldPoseOpacity, DEFAULT_SETTINGS.oldPoseOpacity)
+  assert.equal(settings.desktopMode, true)
+})
+
+test('desktop mode is enabled by default and can be turned off', () => {
+  assert.equal(DEFAULT_SETTINGS.desktopMode, true)
+  assert.equal(sanitizeSettings({}).desktopMode, true)
+  assert.equal(sanitizeSettings({ desktopMode: false }).desktopMode, false)
+  assert.equal(sanitizeSettings({ desktopMode: 'false' }).desktopMode, true)
 })
 
 test('store persists updates, notifies subscribers, and resets', () => {

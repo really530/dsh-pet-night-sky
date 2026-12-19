@@ -77,6 +77,7 @@ window.__ModuleLoader__.load({
     });
     var DEFAULT_SETTINGS = Object.freeze({
       version: 1,
+      desktopMode: true,
       visible: true,
       size: 300,
       x: null,
@@ -89,7 +90,7 @@ window.__ModuleLoader__.load({
       reduceMotion: false,
       oldPoseOpacity: 20
     });
-    var boolKeys = ["visible", "idleRotation", "fidgetEnabled", "bubbles", "reduceMotion"];
+    var boolKeys = ["desktopMode", "visible", "idleRotation", "fidgetEnabled", "bubbles", "reduceMotion"];
     var numberKeys = ["size", "idleEverySec", "fidgetEverySec", "oldPoseOpacity"];
     function clamp(value, min, max) {
       return Math.min(max, Math.max(min, value));
@@ -511,19 +512,16 @@ window.__ModuleLoader__.load({
       "menu.sleep": "\u7761\u4E00\u4F1A\u513F",
       "menu.wake": "\u53EB\u9192\u5979",
       "menu.hide": "\u9690\u85CF\u684C\u5BA0",
-      "menu.closeDesktop": "\u5173\u95ED\u684C\u9762\u7A97\u53E3",
       "settings.intro": "\u4E00\u53EA\u5F85\u5728 DSH \u754C\u9762\u4E0A\u7684\u661F\u591C\u5C11\u5973\u3002\u62D6\u52A8\u53EF\u4EE5\u6362\u4F4D\u7F6E\uFF0C\u53F3\u952E\u53EF\u4EE5\u4E92\u52A8\uFF1B\u952E\u76D8\u4E0A\u53EF\u7528 Alt+\u65B9\u5411\u952E\u5FAE\u8C03\u4F4D\u7F6E\u3002",
-      "settings.desktop": "\u684C\u9762\u72EC\u7ACB\u7A97\u53E3",
-      "settings.desktopHint": "\u5728 DSH \u7A97\u53E3\u5916\u663E\u793A\u900F\u660E\u3001\u7F6E\u9876\u7684\u684C\u5BA0\u3002\u5B83\u548C\u9875\u9762\u5185\u7684\u300C\u663E\u793A\u684C\u5BA0\u300D\u76F8\u4E92\u72EC\u7ACB\uFF1B\u66F4\u6539\u5927\u5C0F\u6216\u6DE1\u51FA\u8BBE\u7F6E\u540E\uFF0C\u5173\u95ED\u518D\u6253\u5F00\u684C\u9762\u7A97\u53E3\u751F\u6548\u3002",
-      "settings.desktopOpen": "\u6253\u5F00\u684C\u9762\u7A97\u53E3",
-      "settings.desktopClose": "\u5173\u95ED\u684C\u9762\u7A97\u53E3",
-      "settings.desktopRunning": "\u684C\u9762\u7A97\u53E3\u8FD0\u884C\u4E2D",
-      "settings.desktopStopped": "\u684C\u9762\u7A97\u53E3\u672A\u8FD0\u884C",
-      "settings.desktopUnsupported": "\u6CA1\u6709\u627E\u5230\u53EF\u7528\u7684 Electron \u8FD0\u884C\u65F6\uFF0C\u5F53\u524D\u65E0\u6CD5\u6253\u5F00\u684C\u9762\u7A97\u53E3\u3002",
-      "settings.desktopFailed": "\u64CD\u4F5C\u6CA1\u6709\u6210\u529F\uFF0C\u8BF7\u7A0D\u540E\u91CD\u8BD5\u3002",
-      "settings.desktopStarting": "\u6B63\u5728\u5904\u7406\u684C\u9762\u7A97\u53E3\u2026",
-      "settings.visibility": "\u663E\u793A\u684C\u5BA0",
-      "settings.visibilityHint": "\u53EA\u63A7\u5236 DSH \u9875\u9762\u5185\u7684\u663E\u793A\uFF0C\u5173\u95ED\u540E\u4ECD\u4F1A\u4FDD\u7559\u8BBE\u7F6E\uFF1B\u684C\u9762\u72EC\u7ACB\u7A97\u53E3\u89C1\u4E0B\u65B9\u3002",
+      "settings.desktop": "\u684C\u9762\u6A21\u5F0F",
+      "settings.desktopHint": "\u9ED8\u8BA4\u5F00\u542F\uFF1A\u53EA\u663E\u793A DSH \u7A97\u53E3\u5916\u7684\u900F\u660E\u7F6E\u9876\u684C\u5BA0\uFF0C\u9875\u9762\u5185\u684C\u5BA0\u81EA\u52A8\u9690\u85CF\u3002\u5173\u95ED\u540E\u5207\u56DE DSH \u9875\u9762\u5185\u684C\u5BA0\uFF1B\u66F4\u6539\u5927\u5C0F\u6216\u52A8\u753B\u8BBE\u7F6E\u540E\uFF0C\u91CD\u65B0\u5F00\u5173\u684C\u9762\u6A21\u5F0F\u5373\u53EF\u5E94\u7528\u3002",
+      "settings.desktopRunning": "\u684C\u9762\u6A21\u5F0F\u5DF2\u5F00\u542F \xB7 \u7A97\u53E3\u8FD0\u884C\u4E2D",
+      "settings.desktopStopped": "\u684C\u9762\u6A21\u5F0F\u5DF2\u5173\u95ED \xB7 \u4F7F\u7528 DSH \u9875\u9762\u5185\u684C\u5BA0",
+      "settings.desktopUnsupported": "\u6CA1\u6709\u627E\u5230\u53EF\u7528\u7684 Electron \u8FD0\u884C\u65F6\uFF0C\u5DF2\u56DE\u9000\u5230 DSH \u9875\u9762\u5185\u663E\u793A\u3002",
+      "settings.desktopFailed": "\u684C\u9762\u7A97\u53E3\u542F\u52A8\u5931\u8D25\uFF0C\u5DF2\u56DE\u9000\u5230 DSH \u9875\u9762\u5185\u663E\u793A\u3002",
+      "settings.desktopStarting": "\u6B63\u5728\u542F\u52A8\u684C\u9762\u7A97\u53E3\u2026",
+      "settings.visibility": "\u5728 DSH \u9875\u9762\u5185\u663E\u793A",
+      "settings.visibilityHint": "\u684C\u9762\u6A21\u5F0F\u5F00\u542F\u65F6\u81EA\u52A8\u9690\u85CF\u4E14\u4E0D\u53EF\u8C03\uFF1B\u5173\u95ED\u684C\u9762\u6A21\u5F0F\u540E\u663E\u793A\u9875\u9762\u5185\u684C\u5BA0\u3002",
       "settings.size": "\u5927\u5C0F",
       "settings.idle": "\u5F85\u673A\u65F6\u6162\u6162\u6362\u59FF\u52BF",
       "settings.idleEvery": "\u6362\u59FF\u52BF\u95F4\u9694",
@@ -582,19 +580,16 @@ window.__ModuleLoader__.load({
       "menu.sleep": "Let her sleep",
       "menu.wake": "Wake her up",
       "menu.hide": "Hide the pet",
-      "menu.closeDesktop": "Close desktop window",
       "settings.intro": "A night-sky girl who lives in the DSH interface. Drag her to move her; right-click to interact. On a keyboard, use Alt plus an arrow key to nudge her position.",
-      "settings.desktop": "Desktop window",
-      "settings.desktopHint": 'Show a transparent, always-on-top pet outside the DSH window. Independent from "Show the pet" above; after changing size or fade settings, close and reopen the desktop window to apply them.',
-      "settings.desktopOpen": "Open desktop window",
-      "settings.desktopClose": "Close desktop window",
-      "settings.desktopRunning": "Desktop window is running",
-      "settings.desktopStopped": "Desktop window is not running",
-      "settings.desktopUnsupported": "No usable Electron runtime was found, so the desktop window cannot be opened.",
-      "settings.desktopFailed": "The action did not succeed. Try again shortly.",
-      "settings.desktopStarting": "Working on the desktop window\u2026",
-      "settings.visibility": "Show the pet",
-      "settings.visibilityHint": "Controls the in-page pet only. Settings are kept when hidden; see the desktop window below.",
+      "settings.desktop": "Desktop mode",
+      "settings.desktopHint": "On by default: shows only the transparent, always-on-top pet outside DSH and hides the in-page pet. Turn it off to use the in-page pet. After changing size or animation settings, toggle desktop mode off and on to apply them.",
+      "settings.desktopRunning": "Desktop mode is on \xB7 window running",
+      "settings.desktopStopped": "Desktop mode is off \xB7 using the in-page pet",
+      "settings.desktopUnsupported": "No usable Electron runtime was found, so the in-page pet is shown instead.",
+      "settings.desktopFailed": "The desktop window failed to start, so the in-page pet is shown instead.",
+      "settings.desktopStarting": "Starting the desktop window\u2026",
+      "settings.visibility": "Show the in-page pet",
+      "settings.visibilityHint": "Hidden and not editable while desktop mode is on; when desktop mode is off, this shows the DSH page pet.",
       "settings.size": "Size",
       "settings.idle": "Change pose slowly while idle",
       "settings.idleEvery": "Pose interval",
@@ -944,10 +939,21 @@ window.__ModuleLoader__.load({
         )
       );
     }
-    function DesktopWindowControl({ t, settings }) {
+    function desktopWindowSettings(settings) {
+      return {
+        size: settings.size,
+        oldPoseOpacity: settings.oldPoseOpacity,
+        bubbles: settings.bubbles,
+        reduceMotion: settings.reduceMotion,
+        idleRotation: settings.idleRotation,
+        idleEverySec: settings.idleEverySec,
+        fidgetEnabled: settings.fidgetEnabled,
+        fidgetEverySec: settings.fidgetEverySec
+      };
+    }
+    function DesktopModeControl({ t, settings, update }) {
       const [state, setState] = (0, import_react.useState)({
         loading: true,
-        busy: false,
         status: null,
         error: null
       });
@@ -986,41 +992,7 @@ window.__ModuleLoader__.load({
           window.clearInterval(timer);
         };
       }, []);
-      const send = async (action) => {
-        setState((previous) => ({ ...previous, busy: true, error: null }));
-        try {
-          const response = await fetch(`${apiBase()}/desktop`, {
-            method: "POST",
-            credentials: "same-origin",
-            headers: { "content-type": "application/json" },
-            body: JSON.stringify({
-              action,
-              settings: {
-                size: settings.size,
-                oldPoseOpacity: settings.oldPoseOpacity,
-                bubbles: settings.bubbles,
-                reduceMotion: settings.reduceMotion,
-                idleRotation: settings.idleRotation,
-                idleEverySec: settings.idleEverySec,
-                fidgetEnabled: settings.fidgetEnabled,
-                fidgetEverySec: settings.fidgetEverySec
-              }
-            })
-          });
-          const value = await response.json();
-          if (!response.ok || value?.ok === false) throw new Error("desktop-action-failed");
-          setState((previous) => ({
-            ...previous,
-            busy: false,
-            error: null,
-            status: value
-          }));
-        } catch {
-          setState((previous) => ({ ...previous, busy: false, error: "failed" }));
-        }
-      };
       const status = state.status;
-      const supported = status?.supported !== false;
       const running = Boolean(status?.running);
       let statusText;
       if (state.error !== null) statusText = t("settings.desktopFailed");
@@ -1028,31 +1000,18 @@ window.__ModuleLoader__.load({
       else if (status !== null && !status.supported) statusText = t("settings.desktopUnsupported");
       else if (status?.error) statusText = t("settings.desktopFailed");
       else if (running) statusText = t("settings.desktopRunning");
+      else if (settings.desktopMode) statusText = t("settings.desktopStarting");
       else statusText = t("settings.desktopStopped");
       return (0, import_react.createElement)(
         "div",
         { className: "nsp-settings-card", "data-nsp-desktop-card": "" },
-        (0, import_react.createElement)(
-          "div",
-          { className: "nsp-settings-row" },
-          (0, import_react.createElement)(
-            "div",
-            { className: "nsp-settings-copy" },
-            (0, import_react.createElement)("span", { className: "nsp-settings-label" }, t("settings.desktop")),
-            (0, import_react.createElement)("span", { className: "nsp-settings-hint" }, t("settings.desktopHint"))
-          ),
-          (0, import_react.createElement)(
-            "span",
-            { className: "nsp-settings-control" },
-            (0, import_react.createElement)("button", {
-              type: "button",
-              className: "nsp-button",
-              "data-nsp-desktop-toggle": "",
-              disabled: state.busy || state.loading || !supported,
-              onClick: () => void send(running ? "close" : "open")
-            }, state.busy ? t("settings.desktopStarting") : running ? t("settings.desktopClose") : t("settings.desktopOpen"))
-          )
-        ),
+        (0, import_react.createElement)(SettingsToggle, {
+          id: "nsp-setting-desktop-mode",
+          label: t("settings.desktop"),
+          hint: t("settings.desktopHint"),
+          checked: settings.desktopMode,
+          onChange: (value) => update(value ? { desktopMode: true } : { desktopMode: false, visible: true })
+        }),
         (0, import_react.createElement)("p", {
           className: "nsp-settings-note nsp-desktop-status",
           role: "status",
@@ -1077,6 +1036,7 @@ window.__ModuleLoader__.load({
           { className: "nsp-settings-card" },
           (0, import_react.createElement)("p", { className: "nsp-settings-intro" }, t("settings.intro"))
         ),
+        (0, import_react.createElement)(DesktopModeControl, { t, settings, update }),
         (0, import_react.createElement)(
           "div",
           { className: "nsp-settings-card" },
@@ -1085,6 +1045,7 @@ window.__ModuleLoader__.load({
             label: t("settings.visibility"),
             hint: t("settings.visibilityHint"),
             checked: settings.visible,
+            disabled: settings.desktopMode,
             onChange: (value) => update({ visible: value })
           }),
           (0, import_react.createElement)(SettingsRange, {
@@ -1097,7 +1058,6 @@ window.__ModuleLoader__.load({
             onChange: (value) => update({ size: value })
           })
         ),
-        (0, import_react.createElement)(DesktopWindowControl, { t, settings }),
         (0, import_react.createElement)(
           "div",
           { className: "nsp-settings-card" },
@@ -1745,6 +1705,7 @@ window.__ModuleLoader__.load({
       const settings = useStore(store);
       useLocaleSnapshot(locale);
       const [restoreNotice, setRestoreNotice] = (0, import_react.useState)(false);
+      const [desktopFallback, setDesktopFallback] = (0, import_react.useState)(false);
       const wasVisibleRef = (0, import_react.useRef)(settings.visible);
       (0, import_react.useEffect)(() => {
         const wasVisible = wasVisibleRef.current;
@@ -1757,6 +1718,50 @@ window.__ModuleLoader__.load({
         if (settings.visible) setRestoreNotice(false);
         return void 0;
       }, [settings.visible]);
+      (0, import_react.useEffect)(() => {
+        let cancelled = false;
+        if (settings.desktopMode) {
+          setDesktopFallback(false);
+          fetch(`${apiBase()}/desktop`, {
+            method: "POST",
+            credentials: "same-origin",
+            headers: { "content-type": "application/json" },
+            body: JSON.stringify({
+              action: "open",
+              settings: desktopWindowSettings(settings)
+            })
+          }).then(async (response) => {
+            let value = null;
+            try {
+              value = await response.json();
+            } catch {
+              value = null;
+            }
+            if (cancelled) return;
+            if (!response.ok || value?.ok === false || value?.supported === false) {
+              setDesktopFallback(true);
+            }
+          }).catch(() => {
+            if (!cancelled) setDesktopFallback(true);
+          });
+        } else {
+          setDesktopFallback(false);
+          void fetch(`${apiBase()}/desktop`, {
+            method: "POST",
+            credentials: "same-origin",
+            headers: { "content-type": "application/json" },
+            body: JSON.stringify({ action: "close" })
+          }).catch(() => {
+          });
+        }
+        return () => {
+          cancelled = true;
+        };
+      }, [settings.desktopMode]);
+      if (settings.desktopMode) {
+        if (!desktopFallback) return null;
+        return (0, import_react.createElement)(OverlayContent, { store, t, locale });
+      }
       if (!settings.visible) {
         if (!restoreNotice) return null;
         return (0, import_react.createElement)(

@@ -261,10 +261,22 @@ function SettingsRange({
   )
 }
 
-function DesktopWindowControl({ t, settings }) {
+function desktopWindowSettings(settings) {
+  return {
+    size: settings.size,
+    oldPoseOpacity: settings.oldPoseOpacity,
+    bubbles: settings.bubbles,
+    reduceMotion: settings.reduceMotion,
+    idleRotation: settings.idleRotation,
+    idleEverySec: settings.idleEverySec,
+    fidgetEnabled: settings.fidgetEnabled,
+    fidgetEverySec: settings.fidgetEverySec,
+  }
+}
+
+function DesktopModeControl({ t, settings, update }) {
   const [state, setState] = useState({
     loading: true,
-    busy: false,
     status: null,
     error: null,
   })
@@ -305,42 +317,7 @@ function DesktopWindowControl({ t, settings }) {
     }
   }, [])
 
-  const send = async (action) => {
-    setState((previous) => ({ ...previous, busy: true, error: null }))
-    try {
-      const response = await fetch(`${apiBase()}/desktop`, {
-        method: 'POST',
-        credentials: 'same-origin',
-        headers: { 'content-type': 'application/json' },
-        body: JSON.stringify({
-          action,
-          settings: {
-            size: settings.size,
-            oldPoseOpacity: settings.oldPoseOpacity,
-            bubbles: settings.bubbles,
-            reduceMotion: settings.reduceMotion,
-            idleRotation: settings.idleRotation,
-            idleEverySec: settings.idleEverySec,
-            fidgetEnabled: settings.fidgetEnabled,
-            fidgetEverySec: settings.fidgetEverySec,
-          },
-        }),
-      })
-      const value = await response.json()
-      if (!response.ok || value?.ok === false) throw new Error('desktop-action-failed')
-      setState((previous) => ({
-        ...previous,
-        busy: false,
-        error: null,
-        status: value,
-      }))
-    } catch {
-      setState((previous) => ({ ...previous, busy: false, error: 'failed' }))
-    }
-  }
-
   const status = state.status
-  const supported = status?.supported !== false
   const running = Boolean(status?.running)
   let statusText
   if (state.error !== null) statusText = t('settings.desktopFailed')
@@ -348,26 +325,19 @@ function DesktopWindowControl({ t, settings }) {
   else if (status !== null && !status.supported) statusText = t('settings.desktopUnsupported')
   else if (status?.error) statusText = t('settings.desktopFailed')
   else if (running) statusText = t('settings.desktopRunning')
+  else if (settings.desktopMode) statusText = t('settings.desktopStarting')
   else statusText = t('settings.desktopStopped')
 
   return h('div', { className: 'nsp-settings-card', 'data-nsp-desktop-card': '' },
-    h('div', { className: 'nsp-settings-row' },
-      h('div', { className: 'nsp-settings-copy' },
-        h('span', { className: 'nsp-settings-label' }, t('settings.desktop')),
-        h('span', { className: 'nsp-settings-hint' }, t('settings.desktopHint')),
-      ),
-      h('span', { className: 'nsp-settings-control' },
-        h('button', {
-          type: 'button',
-          className: 'nsp-button',
-          'data-nsp-desktop-toggle': '',
-          disabled: state.busy || state.loading || !supported,
-          onClick: () => void send(running ? 'close' : 'open'),
-        }, state.busy
-          ? t('settings.desktopStarting')
-          : running ? t('settings.desktopClose') : t('settings.desktopOpen')),
-      ),
-    ),
+    h(SettingsToggle, {
+      id: 'nsp-setting-desktop-mode',
+      label: t('settings.desktop'),
+      hint: t('settings.desktopHint'),
+      checked: settings.desktopMode,
+      onChange: (value) => update(value
+        ? { desktopMode: true }
+        : { desktopMode: false, visible: true }),
+    }),
     h('p', {
       className: 'nsp-settings-note nsp-desktop-status',
       role: 'status',
@@ -390,12 +360,14 @@ function SettingsSection({ store, t, locale }) {
     h('div', { className: 'nsp-settings-card' },
       h('p', { className: 'nsp-settings-intro' }, t('settings.intro')),
     ),
+    h(DesktopModeControl, { t, settings, update }),
     h('div', { className: 'nsp-settings-card' },
       h(SettingsToggle, {
         id: 'nsp-setting-visible',
         label: t('settings.visibility'),
         hint: t('settings.visibilityHint'),
         checked: settings.visible,
+        disabled: settings.desktopMode,
         onChange: (value) => update({ visible: value }),
       }),
       h(SettingsRange, {
@@ -408,7 +380,6 @@ function SettingsSection({ store, t, locale }) {
         onChange: (value) => update({ size: value }),
       }),
     ),
-    h(DesktopWindowControl, { t, settings }),
     h('div', { className: 'nsp-settings-card' },
       h(SettingsToggle, {
         id: 'nsp-setting-idle',
@@ -1105,6 +1076,7 @@ function OverlayRoot({ store, t, locale }) {
   const settings = useStore(store)
   useLocaleSnapshot(locale)
   const [restoreNotice, setRestoreNotice] = useState(false)
+  const [desktopFallback, setDesktopFallback] = useState(false)
   const wasVisibleRef = useRef(settings.visible)
 
   useEffect(() => {
@@ -1119,6 +1091,52 @@ function OverlayRoot({ store, t, locale }) {
     return undefined
   }, [settings.visible])
 
+  useEffect(() => {
+    let cancelled = false
+    if (settings.desktopMode) {
+      setDesktopFallback(false)
+      fetch(`${apiBase()}/desktop`, {
+        method: 'POST',
+        credentials: 'same-origin',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({
+          action: 'open',
+          settings: desktopWindowSettings(settings),
+        }),
+      })
+        .then(async (response) => {
+          let value = null
+          try {
+            value = await response.json()
+          } catch {
+            value = null
+          }
+          if (cancelled) return
+          if (!response.ok || value?.ok === false || value?.supported === false) {
+            setDesktopFallback(true)
+          }
+        })
+        .catch(() => {
+          if (!cancelled) setDesktopFallback(true)
+        })
+    } else {
+      setDesktopFallback(false)
+      void fetch(`${apiBase()}/desktop`, {
+        method: 'POST',
+        credentials: 'same-origin',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ action: 'close' }),
+      }).catch(() => {})
+    }
+    return () => {
+      cancelled = true
+    }
+  }, [settings.desktopMode])
+
+  if (settings.desktopMode) {
+    if (!desktopFallback) return null
+    return h(OverlayContent, { store, t, locale })
+  }
   if (!settings.visible) {
     if (!restoreNotice) return null
     return h(Fragment, null,

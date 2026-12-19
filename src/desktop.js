@@ -406,7 +406,6 @@ async function openMenu() {
     { id: 'pick', label: t('menu.pick') },
     { id: 'pat', label: t('menu.pat') },
     { id: 'sleep', label: manualSleep ? t('menu.wake') : t('menu.sleep') },
-    { id: 'close', label: t('menu.closeDesktop') },
   ]
   const action = await desktop.showMenu(items)
   pointerOnPet = false
@@ -415,7 +414,6 @@ async function openMenu() {
   if (action === 'pick') pickAnother()
   else if (action === 'pat') beginReaction('pat', 2200, 'pat')
   else if (action === 'sleep') toggleSleep()
-  else if (action === 'close') desktop.close()
 }
 
 hit.addEventListener('pointerdown', (event) => {

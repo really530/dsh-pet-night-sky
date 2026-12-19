@@ -100,11 +100,17 @@ DSH Host（index.js）
   `$DSH_HOME/night-sky-pet-desktop-window.json` 保存 x/y。DPI 坐标使用 Electron
   的 DIP，无需换算 retina 像素。
 - 右键菜单：渲染页通过 IPC 发送菜单项，主进程用原生 `Menu.popup` 弹出并把选项 id
-  回传（不使用会被 300px 窗口裁切的 HTML 菜单）。
-- 设置：设置页的桌面卡片从 `GET /desktop` 读状态，`POST /desktop` 的
-  `{action:"open"|"close", settings}` 里携带当前设置快照。桌面渲染页从 URL 的
-  `config` 读取同一份并复用 `src/scheduler.js`、`src/mask.js`、`src/i18n.js`。目前
-  设置是打开时快照，改值后要重新打开；桌面与页面内两个渲染页互不锁定。
+  回传（不使用会被 300px 窗口裁切的 HTML 菜单）。关闭窗口不在菜单里：模式的唯一
+  入口是设置页，否则页面无从知道窗口已关闭，会出现两边状态不一致。
+- 显示模式：`settings.desktopMode` 默认 `true`。`OverlayRoot` 在桌面模式开启时隐藏
+  页面内桌宠，并发 `POST /desktop {action:"open", settings}` 启动窗口；模式关闭时
+  发 `action:"close"` 并恢复页面内桌宠。启动失败或缺少 Electron 时 `desktopFallback`
+  为 true，自动改显示页面内那只。设置页用 `SettingsToggle` 控制同一个
+  `desktopMode`，并从 `GET /desktop` 轮询状态；关闭模式会同时把 `visible` 置 true。
+  页面内显示开关在桌面模式开启时禁用。因此正常状态下只会看到一只桌宠。
+- 修改大小、淡出终点、气泡等设置后，当前窗口不会热更新；关闭再开启一次桌面模式即可
+  把新快照通过 URL 的 `config` 交给桌面渲染页。渲染页复用 `src/scheduler.js`、
+  `src/mask.js`、`src/i18n.js`。
 - 独立截图：`scripts/desktop-smoke.mjs` 启一个只含本次路由的临时本地 HTTP 服务，
   启动真实 Electron 辅助窗口，读取 `webContents.capturePage()` 的透明 PNG 和
   `window.__nightSkyPetDesktopState()` 的渲染状态后清理。因为截的是自身容器，

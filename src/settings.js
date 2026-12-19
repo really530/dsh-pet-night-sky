@@ -9,6 +9,7 @@ export const SETTINGS_LIMITS = Object.freeze({
 
 export const DEFAULT_SETTINGS = Object.freeze({
   version: 1,
+  desktopMode: true,
   visible: true,
   size: 300,
   x: null,
@@ -22,7 +23,7 @@ export const DEFAULT_SETTINGS = Object.freeze({
   oldPoseOpacity: 20,
 })
 
-const boolKeys = ['visible', 'idleRotation', 'fidgetEnabled', 'bubbles', 'reduceMotion']
+const boolKeys = ['desktopMode', 'visible', 'idleRotation', 'fidgetEnabled', 'bubbles', 'reduceMotion']
 const numberKeys = ['size', 'idleEverySec', 'fidgetEverySec', 'oldPoseOpacity']
 
 function clamp(value, min, max) {

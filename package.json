@@ -1,7 +1,7 @@
 {
   "name": "dsh-pet-night-sky",
   "version": "0.1.0",
-  "description": "Night-sky girl desktop pet for DeepSeek Harness: 35 illustrated poses, a page overlay, and a transparent always-on-top desktop window.",
+  "description": "Night-sky girl desktop pet for DeepSeek Harness: 35 illustrated poses, desktop mode on by default with a transparent always-on-top window, and an in-page pet when it is off. Looks best in dark mode.",
   "license": "MIT",
   "author": {
     "name": "really530",

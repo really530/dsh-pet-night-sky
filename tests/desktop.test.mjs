@@ -116,3 +116,12 @@ test('desktop session entry assets exist and entry config is passed in the URL',
   assert.match(readFileSync(join(root, 'desktop', 'main.cjs'), 'utf8'), /setAlwaysOnTop/)
   assert.match(readFileSync(join(root, 'src', 'desktop.js'), 'utf8'), /window\.nightSkyPetDesktop/)
 })
+
+test('desktop mode is the single default display path and falls back to inline on failure', () => {
+  const client = readFileSync(join(root, 'src', 'client.js'), 'utf8')
+  assert.match(client, /if \(settings\.desktopMode\) \{[\s\S]{0,180}if \(!desktopFallback\) return null/)
+  assert.match(client, /return h\(OverlayContent, \{ store, t, locale \}\)/)
+  assert.match(client, /action: 'open'/)
+  assert.match(client, /action: 'close'/)
+  assert.match(client, /desktopMode: false, visible: true/)
+})

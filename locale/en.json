@@ -1,6 +1,6 @@
 {
   "meta": {
     "title": "Night-sky pet",
-    "description": "Adds a night-sky-girl page pet driven by 35 illustrated poses. She changes pose for thinking, tool use, waiting, completion, and failure; slowly varies her pose and plays little activities while idle; and reacts to clicks and head pats. Drag to move her and use Settings to adjust size, timing, bubbles, and motion. Right-click her to pick another pose, pat her head, put her to sleep, or hide her. The poses are still illustrations, not a rigged Live2D model or continuous animation. Images and the activity stream are served only on the local loopback interface of this DSH."
+    "description": "A night-sky-girl desktop pet driven by 35 illustrated poses. Desktop mode is on by default: she appears in a transparent, always-on-top window outside DSH while the in-page pet stays hidden; turn desktop mode off to use the DSH page pet instead. She changes pose for thinking, tool use, waiting, completion, and failure; varies her pose and plays little activities while idle; and reacts to clicks and head pats. Settings cover desktop mode, size, timing, bubbles, and motion. The poses are still illustrations, not a rigged Live2D model. The desktop window is macOS-only, and images and the activity stream stay on the local loopback interface. Looks best in dark mode."
   }
 }
