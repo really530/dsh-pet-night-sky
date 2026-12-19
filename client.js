@@ -519,9 +519,9 @@ window.__ModuleLoader__.load({
       "settings.desktopStopped": "\u684C\u9762\u6A21\u5F0F\u5DF2\u5173\u95ED \xB7 \u4F7F\u7528 DSH \u9875\u9762\u5185\u684C\u5BA0",
       "settings.desktopUnsupported": "\u6CA1\u6709\u627E\u5230\u53EF\u7528\u7684 Electron \u8FD0\u884C\u65F6\uFF0C\u5DF2\u56DE\u9000\u5230 DSH \u9875\u9762\u5185\u663E\u793A\u3002",
       "settings.desktopFailed": "\u684C\u9762\u7A97\u53E3\u542F\u52A8\u5931\u8D25\uFF0C\u5DF2\u56DE\u9000\u5230 DSH \u9875\u9762\u5185\u663E\u793A\u3002",
-      "settings.desktopStarting": "\u6B63\u5728\u542F\u52A8\u684C\u9762\u7A97\u53E3\u2026",
-      "settings.visibility": "\u5728 DSH \u9875\u9762\u5185\u663E\u793A",
-      "settings.visibilityHint": "\u684C\u9762\u6A21\u5F0F\u5F00\u542F\u65F6\u81EA\u52A8\u9690\u85CF\u4E14\u4E0D\u53EF\u8C03\uFF1B\u5173\u95ED\u684C\u9762\u6A21\u5F0F\u540E\u663E\u793A\u9875\u9762\u5185\u684C\u5BA0\u3002",
+      "settings.desktopStarting": "\u684C\u9762\u7A97\u53E3\u672A\u8FD0\u884C\uFF1B\u6B63\u5728\u542F\u52A8\uFF0C\u5931\u8D25\u65F6\u663E\u793A DSH \u9875\u9762\u5185\u684C\u5BA0\u3002",
+      "settings.visibility": "\u663E\u793A\u684C\u5BA0",
+      "settings.visibilityHint": "\u63A7\u5236\u4E24\u79CD\u6A21\u5F0F\u662F\u5426\u663E\u793A\uFF1A\u684C\u9762\u6A21\u5F0F\u4E0B\u663E\u793A\u6216\u9690\u85CF\u684C\u9762\u7A97\u53E3\uFF0C\u5173\u95ED\u684C\u9762\u6A21\u5F0F\u540E\u663E\u793A\u6216\u9690\u85CF DSH \u9875\u9762\u5185\u684C\u5BA0\u3002",
       "settings.size": "\u5927\u5C0F",
       "settings.idle": "\u5F85\u673A\u65F6\u6162\u6162\u6362\u59FF\u52BF",
       "settings.idleEvery": "\u6362\u59FF\u52BF\u95F4\u9694",
@@ -587,9 +587,9 @@ window.__ModuleLoader__.load({
       "settings.desktopStopped": "Desktop mode is off \xB7 using the in-page pet",
       "settings.desktopUnsupported": "No usable Electron runtime was found, so the in-page pet is shown instead.",
       "settings.desktopFailed": "The desktop window failed to start, so the in-page pet is shown instead.",
-      "settings.desktopStarting": "Starting the desktop window\u2026",
-      "settings.visibility": "Show the in-page pet",
-      "settings.visibilityHint": "Hidden and not editable while desktop mode is on; when desktop mode is off, this shows the DSH page pet.",
+      "settings.desktopStarting": "The desktop window is not running; starting it now, with the in-page pet as fallback.",
+      "settings.visibility": "Show the pet",
+      "settings.visibilityHint": "Controls visibility in both modes: when desktop mode is on it shows or hides the desktop window; when off it shows or hides the DSH page pet.",
       "settings.size": "Size",
       "settings.idle": "Change pose slowly while idle",
       "settings.idleEvery": "Pose interval",
@@ -1000,6 +1000,7 @@ window.__ModuleLoader__.load({
       else if (status !== null && !status.supported) statusText = t("settings.desktopUnsupported");
       else if (status?.error) statusText = t("settings.desktopFailed");
       else if (running) statusText = t("settings.desktopRunning");
+      else if (!settings.visible) statusText = t("hiddenNotice");
       else if (settings.desktopMode) statusText = t("settings.desktopStarting");
       else statusText = t("settings.desktopStopped");
       return (0, import_react.createElement)(
@@ -1010,7 +1011,7 @@ window.__ModuleLoader__.load({
           label: t("settings.desktop"),
           hint: t("settings.desktopHint"),
           checked: settings.desktopMode,
-          onChange: (value) => update(value ? { desktopMode: true } : { desktopMode: false, visible: true })
+          onChange: (value) => update({ desktopMode: value })
         }),
         (0, import_react.createElement)("p", {
           className: "nsp-settings-note nsp-desktop-status",
@@ -1045,7 +1046,6 @@ window.__ModuleLoader__.load({
             label: t("settings.visibility"),
             hint: t("settings.visibilityHint"),
             checked: settings.visible,
-            disabled: settings.desktopMode,
             onChange: (value) => update({ visible: value })
           }),
           (0, import_react.createElement)(SettingsRange, {
@@ -1705,7 +1705,9 @@ window.__ModuleLoader__.load({
       const settings = useStore(store);
       useLocaleSnapshot(locale);
       const [restoreNotice, setRestoreNotice] = (0, import_react.useState)(false);
-      const [desktopFallback, setDesktopFallback] = (0, import_react.useState)(false);
+      const [desktopPhase, setDesktopPhase] = (0, import_react.useState)(
+        settings.desktopMode && settings.visible ? "checking" : "inline"
+      );
       const wasVisibleRef = (0, import_react.useRef)(settings.visible);
       (0, import_react.useEffect)(() => {
         const wasVisible = wasVisibleRef.current;
@@ -1720,48 +1722,87 @@ window.__ModuleLoader__.load({
       }, [settings.visible]);
       (0, import_react.useEffect)(() => {
         let cancelled = false;
-        if (settings.desktopMode) {
-          setDesktopFallback(false);
-          fetch(`${apiBase()}/desktop`, {
+        let timer;
+        const desiredDesktop = settings.desktopMode && settings.visible;
+        const request = async (action, includeSettings) => {
+          const response = await fetch(`${apiBase()}/desktop`, {
             method: "POST",
             credentials: "same-origin",
             headers: { "content-type": "application/json" },
             body: JSON.stringify({
-              action: "open",
-              settings: desktopWindowSettings(settings)
+              action,
+              ...includeSettings ? { settings: desktopWindowSettings(settings) } : {}
             })
-          }).then(async (response) => {
-            let value = null;
+          });
+          let value = null;
+          try {
+            value = await response.json();
+          } catch {
+            value = null;
+          }
+          if (!response.ok) throw new Error("desktop-action-failed");
+          return value;
+        };
+        const sleep = (ms) => new Promise((resolve) => {
+          timer = window.setTimeout(resolve, ms);
+        });
+        const sync = async () => {
+          if (desiredDesktop) {
+            setDesktopPhase("starting");
             try {
-              value = await response.json();
+              const opened = await request("open", true);
+              if (cancelled) return;
+              if (!opened?.ok || opened.supported === false || !opened.running) {
+                setDesktopPhase("fallback");
+                return;
+              }
             } catch {
-              value = null;
+              if (!cancelled) setDesktopPhase("fallback");
+              return;
+            }
+            setDesktopPhase("desktop");
+            while (!cancelled) {
+              await sleep(2e3);
+              if (cancelled) return;
+              try {
+                const response = await fetch(`${apiBase()}/desktop`, {
+                  credentials: "same-origin",
+                  cache: "no-store"
+                });
+                if (!response.ok) throw new Error("desktop-status-failed");
+                const current = await response.json();
+                if (cancelled) return;
+                if (!current?.running) {
+                  setDesktopPhase("fallback");
+                  return;
+                }
+              } catch {
+                if (!cancelled) setDesktopPhase("fallback");
+                return;
+              }
+            }
+          } else {
+            setDesktopPhase("stopping");
+            let closed = null;
+            try {
+              closed = await request("close", false);
+            } catch {
+              closed = null;
             }
             if (cancelled) return;
-            if (!response.ok || value?.ok === false || value?.supported === false) {
-              setDesktopFallback(true);
+            if (closed?.running) {
+              setDesktopPhase("stopping");
+              return;
             }
-          }).catch(() => {
-            if (!cancelled) setDesktopFallback(true);
-          });
-        } else {
-          setDesktopFallback(false);
-          void fetch(`${apiBase()}/desktop`, {
-            method: "POST",
-            credentials: "same-origin",
-            headers: { "content-type": "application/json" },
-            body: JSON.stringify({ action: "close" })
-          }).catch(() => {
-          });
-        }
+            setDesktopPhase("inline");
+          }
+        };
+        void sync();
         return () => {
           cancelled = true;
+          if (timer !== void 0) window.clearTimeout(timer);
         };
-      }, [settings.desktopMode]);
-      if (settings.desktopMode) {
-        if (!desktopFallback) return null;
-        return (0, import_react.createElement)(OverlayContent, { store, t, locale });
-      }
+      }, [settings.desktopMode, settings.visible]);
       if (!settings.visible) {
         if (!restoreNotice) return null;
         return (0, import_react.createElement)(
@@ -1788,6 +1829,7 @@ window.__ModuleLoader__.load({
           )
         );
       }
+      if (desktopPhase === "checking" || desktopPhase === "starting" || desktopPhase === "desktop" || desktopPhase === "stopping" || settings.desktopMode && desktopPhase === "inline") return null;
       return (0, import_react.createElement)(OverlayContent, { store, t, locale });
     }
     function OverlayContent({ store, t, locale }) {

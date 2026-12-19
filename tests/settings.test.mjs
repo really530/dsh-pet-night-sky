@@ -63,6 +63,8 @@ test('desktop mode is enabled by default and can be turned off', () => {
   assert.equal(sanitizeSettings({}).desktopMode, true)
   assert.equal(sanitizeSettings({ desktopMode: false }).desktopMode, false)
   assert.equal(sanitizeSettings({ desktopMode: 'false' }).desktopMode, true)
+  assert.equal(sanitizeSettings({ visible: false }).desktopMode, true)
+  assert.equal(sanitizeSettings({ visible: false }).visible, false)
 })
 
 test('store persists updates, notifies subscribers, and resets', () => {

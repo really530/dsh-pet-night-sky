@@ -119,9 +119,12 @@ test('desktop session entry assets exist and entry config is passed in the URL',
 
 test('desktop mode is the single default display path and falls back to inline on failure', () => {
   const client = readFileSync(join(root, 'src', 'client.js'), 'utf8')
-  assert.match(client, /if \(settings\.desktopMode\) \{[\s\S]{0,180}if \(!desktopFallback\) return null/)
-  assert.match(client, /return h\(OverlayContent, \{ store, t, locale \}\)/)
-  assert.match(client, /action: 'open'/)
-  assert.match(client, /action: 'close'/)
-  assert.match(client, /desktopMode: false, visible: true/)
+  assert.match(client, /settings\.desktopMode && settings\.visible \? 'checking' : 'inline'/)
+  assert.match(client, /setDesktopPhase\('starting'\)/)
+  assert.match(client, /setDesktopPhase\('desktop'\)/)
+  assert.match(client, /setDesktopPhase\('fallback'\)/)
+  assert.match(client, /setDesktopPhase\('stopping'\)/)
+  assert.match(client, /setDesktopPhase\('inline'\)/)
+  assert.match(client, /desktopPhase === 'stopping'/)
+  assert.doesNotMatch(client, /disabled: settings\.desktopMode/)
 })

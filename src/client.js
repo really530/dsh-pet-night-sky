@@ -325,6 +325,7 @@ function DesktopModeControl({ t, settings, update }) {
   else if (status !== null && !status.supported) statusText = t('settings.desktopUnsupported')
   else if (status?.error) statusText = t('settings.desktopFailed')
   else if (running) statusText = t('settings.desktopRunning')
+  else if (!settings.visible) statusText = t('hiddenNotice')
   else if (settings.desktopMode) statusText = t('settings.desktopStarting')
   else statusText = t('settings.desktopStopped')
 
@@ -334,9 +335,7 @@ function DesktopModeControl({ t, settings, update }) {
       label: t('settings.desktop'),
       hint: t('settings.desktopHint'),
       checked: settings.desktopMode,
-      onChange: (value) => update(value
-        ? { desktopMode: true }
-        : { desktopMode: false, visible: true }),
+      onChange: (value) => update({ desktopMode: value }),
     }),
     h('p', {
       className: 'nsp-settings-note nsp-desktop-status',
@@ -367,7 +366,6 @@ function SettingsSection({ store, t, locale }) {
         label: t('settings.visibility'),
         hint: t('settings.visibilityHint'),
         checked: settings.visible,
-        disabled: settings.desktopMode,
         onChange: (value) => update({ visible: value }),
       }),
       h(SettingsRange, {
@@ -1076,7 +1074,9 @@ function OverlayRoot({ store, t, locale }) {
   const settings = useStore(store)
   useLocaleSnapshot(locale)
   const [restoreNotice, setRestoreNotice] = useState(false)
-  const [desktopFallback, setDesktopFallback] = useState(false)
+  const [desktopPhase, setDesktopPhase] = useState(
+    settings.desktopMode && settings.visible ? 'checking' : 'inline',
+  )
   const wasVisibleRef = useRef(settings.visible)
 
   useEffect(() => {
@@ -1093,50 +1093,88 @@ function OverlayRoot({ store, t, locale }) {
 
   useEffect(() => {
     let cancelled = false
-    if (settings.desktopMode) {
-      setDesktopFallback(false)
-      fetch(`${apiBase()}/desktop`, {
+    let timer
+    const desiredDesktop = settings.desktopMode && settings.visible
+    const request = async (action, includeSettings) => {
+      const response = await fetch(`${apiBase()}/desktop`, {
         method: 'POST',
         credentials: 'same-origin',
         headers: { 'content-type': 'application/json' },
         body: JSON.stringify({
-          action: 'open',
-          settings: desktopWindowSettings(settings),
+          action,
+          ...(includeSettings ? { settings: desktopWindowSettings(settings) } : {}),
         }),
       })
-        .then(async (response) => {
-          let value = null
-          try {
-            value = await response.json()
-          } catch {
-            value = null
-          }
-          if (cancelled) return
-          if (!response.ok || value?.ok === false || value?.supported === false) {
-            setDesktopFallback(true)
-          }
-        })
-        .catch(() => {
-          if (!cancelled) setDesktopFallback(true)
-        })
-    } else {
-      setDesktopFallback(false)
-      void fetch(`${apiBase()}/desktop`, {
-        method: 'POST',
-        credentials: 'same-origin',
-        headers: { 'content-type': 'application/json' },
-        body: JSON.stringify({ action: 'close' }),
-      }).catch(() => {})
+      let value = null
+      try {
+        value = await response.json()
+      } catch {
+        value = null
+      }
+      if (!response.ok) throw new Error('desktop-action-failed')
+      return value
     }
+    const sleep = (ms) => new Promise((resolve) => {
+      timer = window.setTimeout(resolve, ms)
+    })
+    const sync = async () => {
+      if (desiredDesktop) {
+        setDesktopPhase('starting')
+        try {
+          const opened = await request('open', true)
+          if (cancelled) return
+          if (!opened?.ok || opened.supported === false || !opened.running) {
+            setDesktopPhase('fallback')
+            return
+          }
+        } catch {
+          if (!cancelled) setDesktopPhase('fallback')
+          return
+        }
+        setDesktopPhase('desktop')
+        while (!cancelled) {
+          await sleep(2000)
+          if (cancelled) return
+          try {
+            const response = await fetch(`${apiBase()}/desktop`, {
+              credentials: 'same-origin',
+              cache: 'no-store',
+            })
+            if (!response.ok) throw new Error('desktop-status-failed')
+            const current = await response.json()
+            if (cancelled) return
+            if (!current?.running) {
+              setDesktopPhase('fallback')
+              return
+            }
+          } catch {
+            if (!cancelled) setDesktopPhase('fallback')
+            return
+          }
+        }
+      } else {
+        setDesktopPhase('stopping')
+        let closed = null
+        try {
+          closed = await request('close', false)
+        } catch {
+          closed = null
+        }
+        if (cancelled) return
+        if (closed?.running) {
+          setDesktopPhase('stopping')
+          return
+        }
+        setDesktopPhase('inline')
+      }
+    }
+    void sync()
     return () => {
       cancelled = true
+      if (timer !== undefined) window.clearTimeout(timer)
     }
-  }, [settings.desktopMode])
+  }, [settings.desktopMode, settings.visible])
 
-  if (settings.desktopMode) {
-    if (!desktopFallback) return null
-    return h(OverlayContent, { store, t, locale })
-  }
   if (!settings.visible) {
     if (!restoreNotice) return null
     return h(Fragment, null,
@@ -1157,6 +1195,9 @@ function OverlayRoot({ store, t, locale }) {
       ),
     )
   }
+  if (desktopPhase === 'checking' || desktopPhase === 'starting' ||
+      desktopPhase === 'desktop' || desktopPhase === 'stopping' ||
+      (settings.desktopMode && desktopPhase === 'inline')) return null
   return h(OverlayContent, { store, t, locale })
 }
 

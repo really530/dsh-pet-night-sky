@@ -92,11 +92,13 @@
 - `src/desktop.js` 打包成 `desktop/renderer.bundle.js`：独立页面复用
   scheduler/mask/i18n/styles，跟随同一个 ActivityHub 的阶段 SSE，支持姿态切换、
   气泡、点击/菜单/睡眠和空闲轮换。
-- 显示模式后来改为默认桌面模式：`settings.desktopMode` 默认 `true`。`OverlayRoot`
-  在开启时隐藏页面内桌宠并自动 `POST /desktop {action:"open", settings}`；关闭时
-  `POST close` 并恢复 DSH 页面内桌宠。设置页用「桌面模式」开关替代原来的打开/关闭
-  按钮；关闭模式的同时把 `visible` 设为 true。桌面模式开启时「在 DSH 页面内显示」
-  开关禁用。Electron 不可用或启动失败时 `desktopFallback` 自动改显示页面内桌宠。
+- 显示模式后来改为默认桌面模式：`settings.desktopMode` 默认 `true`，`visible` 是
+  两种模式共用的「显示桌宠」开关。`OverlayRoot` 用 `desktopPhase` 状态机在
+  `checking / starting / desktop / fallback / stopping / inline` 间切换：启动响应确认
+  窗口已运行后才进入 desktop；之后每 2s 用 `GET /desktop` 检查，启动失败、缺少
+  Electron 或运行中意外退出进入 fallback 并显示页面内桌宠（`visible` 为 true 时）。
+  关闭桌面模式或隐藏时等待 `POST close` 完成再进入 inline，避免两只同时出现。
+  设置页用「桌面模式」开关替代原来的打开/关闭按钮，并恢复「显示桌宠」为全局开关。
   桌面窗口的右键菜单只保留换姿势、摸头、睡眠/叫醒；关闭统一走设置开关。
   修改 size/fade/bubbles/reduceMotion/idle 设置后，仍需关闭再开启桌面模式来应用新快照。
 

@@ -102,12 +102,14 @@ DSH Host（index.js）
 - 右键菜单：渲染页通过 IPC 发送菜单项，主进程用原生 `Menu.popup` 弹出并把选项 id
   回传（不使用会被 300px 窗口裁切的 HTML 菜单）。关闭窗口不在菜单里：模式的唯一
   入口是设置页，否则页面无从知道窗口已关闭，会出现两边状态不一致。
-- 显示模式：`settings.desktopMode` 默认 `true`。`OverlayRoot` 在桌面模式开启时隐藏
-  页面内桌宠，并发 `POST /desktop {action:"open", settings}` 启动窗口；模式关闭时
-  发 `action:"close"` 并恢复页面内桌宠。启动失败或缺少 Electron 时 `desktopFallback`
-  为 true，自动改显示页面内那只。设置页用 `SettingsToggle` 控制同一个
-  `desktopMode`，并从 `GET /desktop` 轮询状态；关闭模式会同时把 `visible` 置 true。
-  页面内显示开关在桌面模式开启时禁用。因此正常状态下只会看到一只桌宠。
+- 显示模式：`settings.desktopMode` 默认 `true`，`visible` 是两种模式共用的显示开关。
+  `OverlayRoot` 用一个本地状态机：`desktopMode && visible` 时发
+  `POST /desktop {action:"open", settings}` 并隐藏页面内桌宠；调用响应确认窗口已启动
+  后才进入 `desktop`。随后每 2s 用 `GET /desktop` 检查；启动失败、缺少 Electron 或
+  运行中意外退出进入 `fallback`，只显示页面内那只（`visible` 仍须为 true）。关闭桌面
+  模式或隐藏时会等待 `action:"close"` 完成后才进入 `inline`，避免切换瞬间两只同时
+  出现。设置页用 `SettingsToggle` 控制同一个 `desktopMode` 与 `visible`，并从
+  `GET /desktop` 轮询状态。
 - 修改大小、淡出终点、气泡等设置后，当前窗口不会热更新；关闭再开启一次桌面模式即可
   把新快照通过 URL 的 `config` 交给桌面渲染页。渲染页复用 `src/scheduler.js`、
   `src/mask.js`、`src/i18n.js`。
