@@ -1,0 +1,597 @@
+[
+  {
+    "num": 1,
+    "title": "打哈欠",
+    "pose": "盘腿坐，双腿自然交叉，一只手的手背轻轻掩住嘴巴，眼睛半闭，双肩微微抬起，身体放松。",
+    "file": "desktop-pet-girl-yawn.png",
+    "width": 1254,
+    "height": 1254,
+    "mode": "RGBA PNG",
+    "sha256": "2a46a90c99bfe4340ae4e08b5a6a3381e7ef43ebf8aa156bcabcfd53d9f508e0",
+    "bytes": 1750631,
+    "alpha_bbox": [
+      137,
+      20,
+      1116,
+      1238
+    ]
+  },
+  {
+    "num": 2,
+    "title": "睁眼发呆",
+    "pose": "盘腿坐，双腿自然交叉，双手交叠放在腿上，睁眼安静望向前方，目光略微放空。",
+    "file": "desktop-pet-girl-02-stare.png",
+    "width": 1254,
+    "height": 1254,
+    "mode": "RGBA PNG",
+    "sha256": "fc77ded68312a0e1909619be22efb07169858b408326633d028f9de2a9c8d658",
+    "bytes": 1624294,
+    "alpha_bbox": [
+      131,
+      13,
+      1121,
+      1240
+    ]
+  },
+  {
+    "num": 3,
+    "title": "刚睡醒揉眼",
+    "pose": "盘腿坐，双腿自然交叉，一只手轻轻揉眼睛，另一只手搭在腿上，身体微微前倾，眼睛半睁。",
+    "file": "desktop-pet-girl-03-rub-eyes.png",
+    "width": 1254,
+    "height": 1254,
+    "mode": "RGBA PNG",
+    "sha256": "1036adbdd71a0ba6c245a9028f562613342d39356fc096b161079194a3944cb3",
+    "bytes": 1682205,
+    "alpha_bbox": [
+      133,
+      16,
+      1118,
+      1240
+    ]
+  },
+  {
+    "num": 4,
+    "title": "低头打盹",
+    "pose": "盘腿坐，双腿自然交叉，上身轻微前蜷，双臂交叠放在腿上，侧脸或额头轻轻枕在手背上，闭眼。",
+    "file": "desktop-pet-girl-04-nod-off.png",
+    "width": 1254,
+    "height": 1254,
+    "mode": "RGBA PNG",
+    "sha256": "90e814830673bf4d184e411f53dcf56042b01730d3b4d64636cf6f6d4fe2f4d5",
+    "bytes": 1727195,
+    "alpha_bbox": [
+      82,
+      64,
+      1170,
+      1239
+    ]
+  },
+  {
+    "num": 5,
+    "title": "侧身瞌睡",
+    "pose": "盘腿坐，双腿自然交叉，身体和头轻轻向一侧倾斜，双手自然放在膝上，闭眼。",
+    "file": "desktop-pet-girl-05-doze-lean.png",
+    "width": 1254,
+    "height": 1254,
+    "mode": "RGBA PNG",
+    "sha256": "1dfd619cf377ce960bbab8380ee8fb77d80b442473437a6341ecc9a39b5790b8",
+    "bytes": 1575728,
+    "alpha_bbox": [
+      165,
+      8,
+      1076,
+      1246
+    ]
+  },
+  {
+    "num": 6,
+    "title": "蜷缩小憩",
+    "pose": "盘腿坐，双腿自然交叉，肩背轻轻蜷起，双臂收在胸前，头微微歪向一侧，闭眼。",
+    "file": "desktop-pet-girl-06-curl-doze.png",
+    "width": 1254,
+    "height": 1254,
+    "mode": "RGBA PNG",
+    "sha256": "e92fb98a82157357994654c81c40c921d3e77e617185b393d3c2eb5e8adf9114",
+    "bytes": 1694980,
+    "alpha_bbox": [
+      136,
+      21,
+      1118,
+      1239
+    ]
+  },
+  {
+    "num": 7,
+    "title": "裹毯坐起",
+    "pose": "盘腿坐，双腿自然交叉，一条柔软小毯子从肩头披下来，手从毯边露出，露出睡衣领口和双手，眼睛半睁。",
+    "file": "desktop-pet-girl-07-blanket-sit.png",
+    "width": 1254,
+    "height": 1254,
+    "mode": "RGBA PNG",
+    "sha256": "722d4c4bb93483993ed69e5af3f201702e59a03680258aabaa457a9e7b7c0208",
+    "bytes": 1776674,
+    "alpha_bbox": [
+      37,
+      16,
+      1217,
+      1239
+    ]
+  },
+  {
+    "num": 8,
+    "title": "侧脸枕手背假寐",
+    "pose": "盘腿坐，双腿自然交叉，双臂交叠搭在腿上，头偏向一侧，侧脸枕在手背上，闭眼。",
+    "file": "desktop-pet-girl-08-nap-cheek-hand.png",
+    "width": 1254,
+    "height": 1254,
+    "mode": "RGBA PNG",
+    "sha256": "cf2ffd7554b3b5c92e1a414eefd804dece2374dd306a855e9e36f58c694a69fa",
+    "bytes": 1838980,
+    "alpha_bbox": [
+      102,
+      31,
+      1165,
+      1231
+    ]
+  },
+  {
+    "num": 9,
+    "title": "仰头望月",
+    "pose": "盘腿坐，双腿自然交叉，双手撑在身体两侧，肩膀向后打开，抬头望向斜上方，睁眼。",
+    "file": "desktop-pet-girl-09-look-at-moon.png",
+    "width": 1254,
+    "height": 1254,
+    "mode": "RGBA PNG",
+    "sha256": "7c38e73eb14c1ca3784401721df5d84f4af3021eb07f5eac14345d389c8e044c",
+    "bytes": 1804348,
+    "alpha_bbox": [
+      65,
+      10,
+      1186,
+      1244
+    ]
+  },
+  {
+    "num": 10,
+    "title": "低头看掌心",
+    "pose": "盘腿坐，双腿自然交叉，双手在身前微微合拢，低头看着摊开的掌心，睁眼。",
+    "file": "desktop-pet-girl-10-look-at-palm.png",
+    "width": 1254,
+    "height": 1254,
+    "mode": "RGBA PNG",
+    "sha256": "ef455074f8016e66c3410b5564c5e8e9a59b8a5e93e45a4bb329694c2a4f3460",
+    "bytes": 1718380,
+    "alpha_bbox": [
+      118,
+      20,
+      1136,
+      1241
+    ]
+  },
+  {
+    "num": 11,
+    "title": "抬手指星星",
+    "pose": "盘腿坐，双腿自然交叉，一只手放在腿上，另一只手抬到肩侧，食指指向斜上方，睁眼。",
+    "file": "desktop-pet-girl-11-point-at-stars.png",
+    "width": 1254,
+    "height": 1254,
+    "mode": "RGBA PNG",
+    "sha256": "c234c8b1f76ea8b91dbbb4576cc96f5169987b068f920acc045705188f43fd0b",
+    "bytes": 1827679,
+    "alpha_bbox": [
+      118,
+      15,
+      1122,
+      1241
+    ]
+  },
+  {
+    "num": 12,
+    "title": "数星星",
+    "pose": "盘腿坐，双腿自然交叉，一只手伸出手指，另一只手轻轻点着指尖，像在点数星星，眼神专注。",
+    "file": "desktop-pet-girl-12-count-stars.png",
+    "width": 1254,
+    "height": 1254,
+    "mode": "RGBA PNG",
+    "sha256": "0d5a421b44708d48117a12ef8818345052cc923b5e9d32a0eb1c1eb21051d6c0",
+    "bytes": 1731951,
+    "alpha_bbox": [
+      117,
+      14,
+      1129,
+      1241
+    ]
+  },
+  {
+    "num": 13,
+    "title": "单手托腮",
+    "pose": "盘腿坐，双腿自然交叉，一只手肘撑在膝上，手掌托住脸颊，另一只手放在腿上，眼神放空。",
+    "file": "desktop-pet-girl-13-one-hand-chin.png",
+    "width": 1254,
+    "height": 1254,
+    "mode": "RGBA PNG",
+    "sha256": "ca54f524a7b5545b50c36e0850e7f3acda725b8cdbf2b0cf5498dccce38e447c",
+    "bytes": 1703525,
+    "alpha_bbox": [
+      134,
+      18,
+      1117,
+      1238
+    ]
+  },
+  {
+    "num": 14,
+    "title": "双手托腮",
+    "pose": "盘腿坐，双腿自然交叉，双肘靠在两侧膝上，双手托住脸颊，手肘靠近，安静看向前方。",
+    "file": "desktop-pet-girl-14-two-hands-chin.png",
+    "width": 1254,
+    "height": 1254,
+    "mode": "RGBA PNG",
+    "sha256": "c9f28eae5a10224b2413371449fad4547f0955729a2af1a2298193b85c716bc0",
+    "bytes": 1773138,
+    "alpha_bbox": [
+      138,
+      19,
+      1112,
+      1243
+    ]
+  },
+  {
+    "num": 15,
+    "title": "后仰望天",
+    "pose": "盘腿坐，双腿自然交叉，双手在身后撑地，上半身轻轻后仰，抬头望向斜上方，睁眼。",
+    "file": "desktop-pet-girl-15-look-up-leaning.png",
+    "width": 1254,
+    "height": 1254,
+    "mode": "RGBA PNG",
+    "sha256": "0315d46740201d121fde3c286c1f088d4049a4baa0736e9a96b74314b3ad1619",
+    "bytes": 1575076,
+    "alpha_bbox": [
+      74,
+      34,
+      1171,
+      1225
+    ]
+  },
+  {
+    "num": 16,
+    "title": "侧头看远方",
+    "pose": "盘腿坐，双腿自然交叉，一只手自然搭在膝上，头微微侧转，视线看向一侧，表情安静。",
+    "file": "desktop-pet-girl-16-look-afar.png",
+    "width": 1254,
+    "height": 1254,
+    "mode": "RGBA PNG",
+    "sha256": "da712262069988379223c3e3820cab13da7c27e188a00f96a25ac3517296d7ec",
+    "bytes": 1679022,
+    "alpha_bbox": [
+      141,
+      10,
+      1110,
+      1245
+    ]
+  },
+  {
+    "num": 17,
+    "title": "抱抱自己",
+    "pose": "盘腿坐，双腿自然交叉，双臂交叉，手掌轻轻搭在另一侧肩膀或上臂，头微歪，闭眼。",
+    "file": "desktop-pet-girl-17-hug-self.png",
+    "width": 1254,
+    "height": 1254,
+    "mode": "RGBA PNG",
+    "sha256": "95163f78c57bbf436cf40a18794729eae80dbaa197b700b9a39ad8187464b544",
+    "bytes": 1672417,
+    "alpha_bbox": [
+      135,
+      11,
+      1112,
+      1242
+    ]
+  },
+  {
+    "num": 18,
+    "title": "侧脸枕手",
+    "pose": "盘腿坐，双腿自然交叉，双手合拢垫在脸侧，头轻轻歪向手掌，闭眼休息。",
+    "file": "desktop-pet-girl-18-cheek-rest-hand.png",
+    "width": 1254,
+    "height": 1254,
+    "mode": "RGBA PNG",
+    "sha256": "3d6941ff94e919119539a8537085fe7a8ef3094b95c6a94d38898eff91f5429d",
+    "bytes": 2175119,
+    "alpha_bbox": [
+      123,
+      6,
+      1132,
+      1246
+    ]
+  },
+  {
+    "num": 19,
+    "title": "轻点帽檐小兽鼻子",
+    "pose": "盘腿坐，双腿自然交叉，抬起一只手，伸出食指轻点帽檐上的小兽鼻子，头微微低下。",
+    "file": "desktop-pet-girl-19-touch-hood-nose.png",
+    "width": 1254,
+    "height": 1254,
+    "mode": "RGBA PNG",
+    "sha256": "96514de661ebe57fda77299c6e52cb08f5dbea54463882113f737c1d074151cc",
+    "bytes": 1732239,
+    "alpha_bbox": [
+      126,
+      19,
+      1127,
+      1240
+    ]
+  },
+  {
+    "num": 20,
+    "title": "整理帽上星星徽章",
+    "pose": "盘腿坐，双腿自然交叉，双手抬起扶住帽子上的星星徽章，低头专注整理。",
+    "file": "desktop-pet-girl-20-adjust-star-badge.png",
+    "width": 1254,
+    "height": 1254,
+    "mode": "RGBA PNG",
+    "sha256": "3fa32efd6de7e943fba3abde94aa95c74fd3e8075c2337120298fc0640e1920d",
+    "bytes": 1770317,
+    "alpha_bbox": [
+      122,
+      11,
+      1126,
+      1242
+    ]
+  },
+  {
+    "num": 21,
+    "title": "向前趴睡",
+    "pose": "盘腿坐，双腿自然交叉，上半身轻轻向前伏低，双臂交叠搭在腿上，侧脸枕在手臂上，闭眼。",
+    "file": "desktop-pet-girl-21-lie-forward-sleep.png",
+    "width": 1254,
+    "height": 1254,
+    "mode": "RGBA PNG",
+    "sha256": "ed6c0554f04c376744286ce058d99e629ad119c57d0ed68353815355ad0bbe32",
+    "bytes": 1771600,
+    "alpha_bbox": [
+      37,
+      106,
+      1220,
+      1173
+    ]
+  },
+  {
+    "num": 22,
+    "title": "双手后撑端坐",
+    "pose": "盘腿坐，双腿自然交叉，双手掌心撑在身体两侧，上身挺直，安静望向前方。",
+    "file": "desktop-pet-girl-22-hands-behind-sit.png",
+    "width": 1254,
+    "height": 1254,
+    "mode": "RGBA PNG",
+    "sha256": "f488ade74ceb1602c5ed6d8d4412e8edd19ff01c65932a6358919e6773e97e7b",
+    "bytes": 1596725,
+    "alpha_bbox": [
+      143,
+      19,
+      1109,
+      1239
+    ]
+  },
+  {
+    "num": 23,
+    "title": "挥手打招呼",
+    "pose": "盘腿坐，双腿自然交叉，抬起一只手在肩旁轻轻挥动，另一只手放在腿上，睁眼，嘴角放松。",
+    "file": "desktop-pet-girl-23-wave.png",
+    "width": 1254,
+    "height": 1254,
+    "mode": "RGBA PNG",
+    "sha256": "dfe122f97187fa7e3ce60ef6c6c2f8ff8369859482c0d02a38ac2e496fce33d2",
+    "bytes": 1842426,
+    "alpha_bbox": [
+      121,
+      14,
+      1135,
+      1241
+    ]
+  },
+  {
+    "num": 24,
+    "title": "整理胸前蝴蝶结",
+    "pose": "盘腿坐，双腿自然交叉，低着头，双手轻扶胸前的蝴蝶结认真整理。",
+    "file": "desktop-pet-girl-24-adjust-bow.png",
+    "width": 1254,
+    "height": 1254,
+    "mode": "RGBA PNG",
+    "sha256": "9048a5942350e07552ce47090b4e289bec69999e1c62d945932b421a504a4a0a",
+    "bytes": 1750375,
+    "alpha_bbox": [
+      129,
+      17,
+      1127,
+      1239
+    ]
+  },
+  {
+    "num": 25,
+    "title": "坐着晃脚",
+    "pose": "盘腿坐，双腿自然交叉，脚尖交替轻轻点动，双手放在膝上，眼睛微微弯起。",
+    "file": "desktop-pet-girl-25-swing-feet.png",
+    "width": 1254,
+    "height": 1254,
+    "mode": "RGBA PNG",
+    "sha256": "20e6e99829790fc3cd1e75dedc4c98705797d75dbf397daf60c042ba1205f721",
+    "bytes": 2011602,
+    "alpha_bbox": [
+      121,
+      17,
+      1136,
+      1237
+    ]
+  },
+  {
+    "num": 26,
+    "title": "盘腿伸懒腰",
+    "pose": "盘腿坐，双腿自然交叉，双臂向头顶伸直舒展，肩背向上拉长，眼睛半闭。",
+    "file": "desktop-pet-girl-26-stretch-sitting.png",
+    "width": 1254,
+    "height": 1254,
+    "mode": "RGBA PNG",
+    "sha256": "54dda89c16e63451440eab156ceb623d2a59f1f97c2178c5c343219d5ebbd54a",
+    "bytes": 2135596,
+    "alpha_bbox": [
+      148,
+      36,
+      1109,
+      1231
+    ]
+  },
+  {
+    "num": 27,
+    "title": "整理帽子小角",
+    "pose": "盘腿坐，双腿自然交叉，双手抬起捏住帽子边缘或小角，低头认真调整。",
+    "file": "desktop-pet-girl-27-adjust-hat-corner.png",
+    "width": 1254,
+    "height": 1254,
+    "mode": "RGBA PNG",
+    "sha256": "610787793e7fa227240956af649b933a809916370c45820a9348cb35a2a15da8",
+    "bytes": 1875176,
+    "alpha_bbox": [
+      126,
+      35,
+      1127,
+      1238
+    ]
+  },
+  {
+    "num": 28,
+    "title": "盘腿坐着穿鞋",
+    "pose": "盘腿坐，双腿自然交叉，一只脚轻轻抬起，双手扶着鞋面整理，头微微低下。",
+    "file": "desktop-pet-girl-28-put-on-shoes.png",
+    "width": 1254,
+    "height": 1254,
+    "mode": "RGBA PNG",
+    "sha256": "d7f65a82549a7ab41a34d74e8e936bac584cff103b2592acf9120a615ab14979",
+    "bytes": 2438242,
+    "alpha_bbox": [
+      114,
+      17,
+      1139,
+      1236
+    ]
+  },
+  {
+    "num": 29,
+    "title": "张开双臂迎接晚安",
+    "pose": "盘腿坐，双腿自然交叉，上身挺直，双臂向身体两侧轻轻张开，闭眼，神情安静柔和。",
+    "file": "desktop-pet-girl-29-open-arms-goodnight.png",
+    "width": 1254,
+    "height": 1254,
+    "mode": "RGBA PNG",
+    "sha256": "8e61a93f41b49fcd5df3a13f141a124328b1f41186f51e1cb30ffec21ab1f021",
+    "bytes": 1942729,
+    "alpha_bbox": [
+      37,
+      19,
+      1217,
+      1238
+    ]
+  },
+  {
+    "num": 30,
+    "title": "站立踮脚够星星灯",
+    "pose": "自然站立，双脚轻轻踮起，一只手向上伸过头顶，指尖轻触上方的一颗小星星灯，另一只手自然垂在身侧，抬头，睁眼。",
+    "file": "desktop-pet-girl-30-tiptoe-touch-star.png",
+    "width": 1254,
+    "height": 1254,
+    "mode": "RGBA PNG",
+    "sha256": "0ed509091371e0cedf2a64f7bc7f0be1e52cc14218ca5caccd799043abe7f12a",
+    "bytes": 1054036,
+    "alpha_bbox": [
+      338,
+      10,
+      889,
+      1237
+    ]
+  },
+  {
+    "num": 31,
+    "title": "站立扶帽檐回望",
+    "pose": "自然站立，身体微微侧转，一只手扶住兜帽帽檐，头轻轻回转看向镜头，另一只手自然垂下，睁眼。",
+    "file": "desktop-pet-girl-31-look-back-hat.png",
+    "width": 1254,
+    "height": 1254,
+    "mode": "RGBA PNG",
+    "sha256": "b58f472d21b9e1b4ef898f8b96188b411abc1b0daef6dcd77de2b07fde3d6a52",
+    "bytes": 988672,
+    "alpha_bbox": [
+      365,
+      11,
+      884,
+      1243
+    ]
+  },
+  {
+    "num": 32,
+    "title": "站立提起裤脚小步走",
+    "pose": "自然站立，双手轻轻提起睡衣裤脚，一只脚向前探出半步，像在小心地迈步，低头看脚下，睁眼。",
+    "file": "desktop-pet-girl-32-walk-hold-hem.png",
+    "width": 1254,
+    "height": 1254,
+    "mode": "RGBA PNG",
+    "sha256": "75a1e1e600a7ed05eb0bbb996e3458cb3f816b68939a471475e546e0306e10da",
+    "bytes": 1543958,
+    "alpha_bbox": [
+      263,
+      12,
+      941,
+      1231
+    ]
+  },
+  {
+    "num": 33,
+    "title": "站立轻轻转身",
+    "pose": "自然站立，身体轻轻转向一侧，长发和睡衣衣摆随动作自然飘起，双臂放松，睁眼。",
+    "file": "desktop-pet-girl-33-twirl.png",
+    "width": 1254,
+    "height": 1254,
+    "mode": "RGBA PNG",
+    "sha256": "e2279f8bcc764f3a42a89c55fe5b6e174f1695fd1d2ec6681cfe4c20ecfc0f5c",
+    "bytes": 1199727,
+    "alpha_bbox": [
+      256,
+      6,
+      915,
+      1247
+    ]
+  },
+  {
+    "num": 34,
+    "title": "站立侧身",
+    "pose": "自然站立，身体侧向镜头，双手在身前自然交叠，头微微侧转，表情安静柔和。",
+    "file": "desktop-pet-girl-34-stand-sideways.png",
+    "width": 1254,
+    "height": 1254,
+    "mode": "RGBA PNG",
+    "sha256": "09ede78a4e0b6ce93350a6e950b56780258c6758dd466e9ab1eb71c89d23d34c",
+    "bytes": 826870,
+    "alpha_bbox": [
+      405,
+      14,
+      837,
+      1240
+    ]
+  },
+  {
+    "num": 35,
+    "title": "蹲下抬头",
+    "pose": "双膝弯曲自然蹲下，双脚踩稳，双手放在膝上，上身微微前倾，头轻轻抬起望向前方，睁眼。",
+    "file": "desktop-pet-girl-35-squat-look-up.png",
+    "width": 1254,
+    "height": 1254,
+    "mode": "RGBA PNG",
+    "sha256": "4b511ac3e2bf1c97209bfcfc71855f08eec21e5be07693e01ef3422d80f1b438",
+    "bytes": 1791638,
+    "alpha_bbox": [
+      180,
+      15,
+      1080,
+      1235
+    ]
+  }
+]

@@ -1,0 +1,835 @@
+{
+  "schemaVersion": 1,
+  "id": "night-sky-girl",
+  "displayName": {
+    "zh": "星夜少女",
+    "en": "Night-sky girl"
+  },
+  "stage": {
+    "width": 1254,
+    "height": 1254
+  },
+  "defaultPose": "stare",
+  "poses": [
+    {
+      "id": "yawn",
+      "file": "poses/desktop-pet-girl-yawn.png",
+      "number": 1,
+      "title": {
+        "zh": "打哈欠",
+        "en": "Yawning"
+      },
+      "description": "盘腿坐，双腿自然交叉，一只手的手背轻轻掩住嘴巴，眼睛半闭，双肩微微抬起，身体放松。",
+      "width": 1254,
+      "height": 1254,
+      "alphaBBox": [
+        137,
+        20,
+        1116,
+        1238
+      ],
+      "sha256": "2a46a90c99bfe4340ae4e08b5a6a3381e7ef43ebf8aa156bcabcfd53d9f508e0"
+    },
+    {
+      "id": "stare",
+      "file": "poses/desktop-pet-girl-02-stare.png",
+      "number": 2,
+      "title": {
+        "zh": "睁眼发呆",
+        "en": "Staring into space"
+      },
+      "description": "盘腿坐，双腿自然交叉，双手交叠放在腿上，睁眼安静望向前方，目光略微放空。",
+      "width": 1254,
+      "height": 1254,
+      "alphaBBox": [
+        131,
+        13,
+        1121,
+        1240
+      ],
+      "sha256": "fc77ded68312a0e1909619be22efb07169858b408326633d028f9de2a9c8d658"
+    },
+    {
+      "id": "rub-eyes",
+      "file": "poses/desktop-pet-girl-03-rub-eyes.png",
+      "number": 3,
+      "title": {
+        "zh": "刚睡醒揉眼",
+        "en": "Rubbing sleepy eyes"
+      },
+      "description": "盘腿坐，双腿自然交叉，一只手轻轻揉眼睛，另一只手搭在腿上，身体微微前倾，眼睛半睁。",
+      "width": 1254,
+      "height": 1254,
+      "alphaBBox": [
+        133,
+        16,
+        1118,
+        1240
+      ],
+      "sha256": "1036adbdd71a0ba6c245a9028f562613342d39356fc096b161079194a3944cb3"
+    },
+    {
+      "id": "nod-off",
+      "file": "poses/desktop-pet-girl-04-nod-off.png",
+      "number": 4,
+      "title": {
+        "zh": "低头打盹",
+        "en": "Nodding off"
+      },
+      "description": "盘腿坐，双腿自然交叉，上身轻微前蜷，双臂交叠放在腿上，侧脸或额头轻轻枕在手背上，闭眼。",
+      "width": 1254,
+      "height": 1254,
+      "alphaBBox": [
+        82,
+        64,
+        1170,
+        1239
+      ],
+      "sha256": "90e814830673bf4d184e411f53dcf56042b01730d3b4d64636cf6f6d4fe2f4d5"
+    },
+    {
+      "id": "doze-lean",
+      "file": "poses/desktop-pet-girl-05-doze-lean.png",
+      "number": 5,
+      "title": {
+        "zh": "侧身瞌睡",
+        "en": "Dozing sideways"
+      },
+      "description": "盘腿坐，双腿自然交叉，身体和头轻轻向一侧倾斜，双手自然放在膝上，闭眼。",
+      "width": 1254,
+      "height": 1254,
+      "alphaBBox": [
+        165,
+        8,
+        1076,
+        1246
+      ],
+      "sha256": "1dfd619cf377ce960bbab8380ee8fb77d80b442473437a6341ecc9a39b5790b8"
+    },
+    {
+      "id": "curl-doze",
+      "file": "poses/desktop-pet-girl-06-curl-doze.png",
+      "number": 6,
+      "title": {
+        "zh": "蜷缩小憩",
+        "en": "Curled up for a nap"
+      },
+      "description": "盘腿坐，双腿自然交叉，肩背轻轻蜷起，双臂收在胸前，头微微歪向一侧，闭眼。",
+      "width": 1254,
+      "height": 1254,
+      "alphaBBox": [
+        136,
+        21,
+        1118,
+        1239
+      ],
+      "sha256": "e92fb98a82157357994654c81c40c921d3e77e617185b393d3c2eb5e8adf9114"
+    },
+    {
+      "id": "blanket-sit",
+      "file": "poses/desktop-pet-girl-07-blanket-sit.png",
+      "number": 7,
+      "title": {
+        "zh": "裹毯坐起",
+        "en": "Sitting under a blanket"
+      },
+      "description": "盘腿坐，双腿自然交叉，一条柔软小毯子从肩头披下来，手从毯边露出，露出睡衣领口和双手，眼睛半睁。",
+      "width": 1254,
+      "height": 1254,
+      "alphaBBox": [
+        37,
+        16,
+        1217,
+        1239
+      ],
+      "sha256": "722d4c4bb93483993ed69e5af3f201702e59a03680258aabaa457a9e7b7c0208"
+    },
+    {
+      "id": "nap-cheek-hand",
+      "file": "poses/desktop-pet-girl-08-nap-cheek-hand.png",
+      "number": 8,
+      "title": {
+        "zh": "侧脸枕手背假寐",
+        "en": "Napping on her hand"
+      },
+      "description": "盘腿坐，双腿自然交叉，双臂交叠搭在腿上，头偏向一侧，侧脸枕在手背上，闭眼。",
+      "width": 1254,
+      "height": 1254,
+      "alphaBBox": [
+        102,
+        31,
+        1165,
+        1231
+      ],
+      "sha256": "cf2ffd7554b3b5c92e1a414eefd804dece2374dd306a855e9e36f58c694a69fa"
+    },
+    {
+      "id": "look-at-moon",
+      "file": "poses/desktop-pet-girl-09-look-at-moon.png",
+      "number": 9,
+      "title": {
+        "zh": "仰头望月",
+        "en": "Looking up at the moon"
+      },
+      "description": "盘腿坐，双腿自然交叉，双手撑在身体两侧，肩膀向后打开，抬头望向斜上方，睁眼。",
+      "width": 1254,
+      "height": 1254,
+      "alphaBBox": [
+        65,
+        10,
+        1186,
+        1244
+      ],
+      "sha256": "7c38e73eb14c1ca3784401721df5d84f4af3021eb07f5eac14345d389c8e044c"
+    },
+    {
+      "id": "look-at-palm",
+      "file": "poses/desktop-pet-girl-10-look-at-palm.png",
+      "number": 10,
+      "title": {
+        "zh": "低头看掌心",
+        "en": "Looking at her palm"
+      },
+      "description": "盘腿坐，双腿自然交叉，双手在身前微微合拢，低头看着摊开的掌心，睁眼。",
+      "width": 1254,
+      "height": 1254,
+      "alphaBBox": [
+        118,
+        20,
+        1136,
+        1241
+      ],
+      "sha256": "ef455074f8016e66c3410b5564c5e8e9a59b8a5e93e45a4bb329694c2a4f3460"
+    },
+    {
+      "id": "point-at-stars",
+      "file": "poses/desktop-pet-girl-11-point-at-stars.png",
+      "number": 11,
+      "title": {
+        "zh": "抬手指星星",
+        "en": "Pointing at the stars"
+      },
+      "description": "盘腿坐，双腿自然交叉，一只手放在腿上，另一只手抬到肩侧，食指指向斜上方，睁眼。",
+      "width": 1254,
+      "height": 1254,
+      "alphaBBox": [
+        118,
+        15,
+        1122,
+        1241
+      ],
+      "sha256": "c234c8b1f76ea8b91dbbb4576cc96f5169987b068f920acc045705188f43fd0b"
+    },
+    {
+      "id": "count-stars",
+      "file": "poses/desktop-pet-girl-12-count-stars.png",
+      "number": 12,
+      "title": {
+        "zh": "数星星",
+        "en": "Counting stars"
+      },
+      "description": "盘腿坐，双腿自然交叉，一只手伸出手指，另一只手轻轻点着指尖，像在点数星星，眼神专注。",
+      "width": 1254,
+      "height": 1254,
+      "alphaBBox": [
+        117,
+        14,
+        1129,
+        1241
+      ],
+      "sha256": "0d5a421b44708d48117a12ef8818345052cc923b5e9d32a0eb1c1eb21051d6c0"
+    },
+    {
+      "id": "one-hand-chin",
+      "file": "poses/desktop-pet-girl-13-one-hand-chin.png",
+      "number": 13,
+      "title": {
+        "zh": "单手托腮",
+        "en": "Chin in one hand"
+      },
+      "description": "盘腿坐，双腿自然交叉，一只手肘撑在膝上，手掌托住脸颊，另一只手放在腿上，眼神放空。",
+      "width": 1254,
+      "height": 1254,
+      "alphaBBox": [
+        134,
+        18,
+        1117,
+        1238
+      ],
+      "sha256": "ca54f524a7b5545b50c36e0850e7f3acda725b8cdbf2b0cf5498dccce38e447c"
+    },
+    {
+      "id": "two-hands-chin",
+      "file": "poses/desktop-pet-girl-14-two-hands-chin.png",
+      "number": 14,
+      "title": {
+        "zh": "双手托腮",
+        "en": "Chin in both hands"
+      },
+      "description": "盘腿坐，双腿自然交叉，双肘靠在两侧膝上，双手托住脸颊，手肘靠近，安静看向前方。",
+      "width": 1254,
+      "height": 1254,
+      "alphaBBox": [
+        138,
+        19,
+        1112,
+        1243
+      ],
+      "sha256": "c9f28eae5a10224b2413371449fad4547f0955729a2af1a2298193b85c716bc0"
+    },
+    {
+      "id": "look-up-leaning",
+      "file": "poses/desktop-pet-girl-15-look-up-leaning.png",
+      "number": 15,
+      "title": {
+        "zh": "后仰望天",
+        "en": "Leaning back to stargaze"
+      },
+      "description": "盘腿坐，双腿自然交叉，双手在身后撑地，上半身轻轻后仰，抬头望向斜上方，睁眼。",
+      "width": 1254,
+      "height": 1254,
+      "alphaBBox": [
+        74,
+        34,
+        1171,
+        1225
+      ],
+      "sha256": "0315d46740201d121fde3c286c1f088d4049a4baa0736e9a96b74314b3ad1619"
+    },
+    {
+      "id": "look-afar",
+      "file": "poses/desktop-pet-girl-16-look-afar.png",
+      "number": 16,
+      "title": {
+        "zh": "侧头看远方",
+        "en": "Looking into the distance"
+      },
+      "description": "盘腿坐，双腿自然交叉，一只手自然搭在膝上，头微微侧转，视线看向一侧，表情安静。",
+      "width": 1254,
+      "height": 1254,
+      "alphaBBox": [
+        141,
+        10,
+        1110,
+        1245
+      ],
+      "sha256": "da712262069988379223c3e3820cab13da7c27e188a00f96a25ac3517296d7ec"
+    },
+    {
+      "id": "hug-self",
+      "file": "poses/desktop-pet-girl-17-hug-self.png",
+      "number": 17,
+      "title": {
+        "zh": "抱抱自己",
+        "en": "Hugging herself"
+      },
+      "description": "盘腿坐，双腿自然交叉，双臂交叉，手掌轻轻搭在另一侧肩膀或上臂，头微歪，闭眼。",
+      "width": 1254,
+      "height": 1254,
+      "alphaBBox": [
+        135,
+        11,
+        1112,
+        1242
+      ],
+      "sha256": "95163f78c57bbf436cf40a18794729eae80dbaa197b700b9a39ad8187464b544"
+    },
+    {
+      "id": "cheek-rest-hand",
+      "file": "poses/desktop-pet-girl-18-cheek-rest-hand.png",
+      "number": 18,
+      "title": {
+        "zh": "侧脸枕手",
+        "en": "Resting her cheek on her hand"
+      },
+      "description": "盘腿坐，双腿自然交叉，双手合拢垫在脸侧，头轻轻歪向手掌，闭眼休息。",
+      "width": 1254,
+      "height": 1254,
+      "alphaBBox": [
+        123,
+        6,
+        1132,
+        1246
+      ],
+      "sha256": "3d6941ff94e919119539a8537085fe7a8ef3094b95c6a94d38898eff91f5429d"
+    },
+    {
+      "id": "touch-hood-nose",
+      "file": "poses/desktop-pet-girl-19-touch-hood-nose.png",
+      "number": 19,
+      "title": {
+        "zh": "轻点帽檐小兽鼻子",
+        "en": "Touching the little creature on her hood"
+      },
+      "description": "盘腿坐，双腿自然交叉，抬起一只手，伸出食指轻点帽檐上的小兽鼻子，头微微低下。",
+      "width": 1254,
+      "height": 1254,
+      "alphaBBox": [
+        126,
+        19,
+        1127,
+        1240
+      ],
+      "sha256": "96514de661ebe57fda77299c6e52cb08f5dbea54463882113f737c1d074151cc"
+    },
+    {
+      "id": "adjust-star-badge",
+      "file": "poses/desktop-pet-girl-20-adjust-star-badge.png",
+      "number": 20,
+      "title": {
+        "zh": "整理帽上星星徽章",
+        "en": "Adjusting her star badge"
+      },
+      "description": "盘腿坐，双腿自然交叉，双手抬起扶住帽子上的星星徽章，低头专注整理。",
+      "width": 1254,
+      "height": 1254,
+      "alphaBBox": [
+        122,
+        11,
+        1126,
+        1242
+      ],
+      "sha256": "3fa32efd6de7e943fba3abde94aa95c74fd3e8075c2337120298fc0640e1920d"
+    },
+    {
+      "id": "lie-forward-sleep",
+      "file": "poses/desktop-pet-girl-21-lie-forward-sleep.png",
+      "number": 21,
+      "title": {
+        "zh": "向前趴睡",
+        "en": "Sleeping face down"
+      },
+      "description": "盘腿坐，双腿自然交叉，上半身轻轻向前伏低，双臂交叠搭在腿上，侧脸枕在手臂上，闭眼。",
+      "width": 1254,
+      "height": 1254,
+      "alphaBBox": [
+        37,
+        106,
+        1220,
+        1173
+      ],
+      "sha256": "ed6c0554f04c376744286ce058d99e629ad119c57d0ed68353815355ad0bbe32"
+    },
+    {
+      "id": "hands-behind-sit",
+      "file": "poses/desktop-pet-girl-22-hands-behind-sit.png",
+      "number": 22,
+      "title": {
+        "zh": "双手后撑端坐",
+        "en": "Sitting with her hands behind her"
+      },
+      "description": "盘腿坐，双腿自然交叉，双手掌心撑在身体两侧，上身挺直，安静望向前方。",
+      "width": 1254,
+      "height": 1254,
+      "alphaBBox": [
+        143,
+        19,
+        1109,
+        1239
+      ],
+      "sha256": "f488ade74ceb1602c5ed6d8d4412e8edd19ff01c65932a6358919e6773e97e7b"
+    },
+    {
+      "id": "wave",
+      "file": "poses/desktop-pet-girl-23-wave.png",
+      "number": 23,
+      "title": {
+        "zh": "挥手打招呼",
+        "en": "Waving hello"
+      },
+      "description": "盘腿坐，双腿自然交叉，抬起一只手在肩旁轻轻挥动，另一只手放在腿上，睁眼，嘴角放松。",
+      "width": 1254,
+      "height": 1254,
+      "alphaBBox": [
+        121,
+        14,
+        1135,
+        1241
+      ],
+      "sha256": "dfe122f97187fa7e3ce60ef6c6c2f8ff8369859482c0d02a38ac2e496fce33d2"
+    },
+    {
+      "id": "adjust-bow",
+      "file": "poses/desktop-pet-girl-24-adjust-bow.png",
+      "number": 24,
+      "title": {
+        "zh": "整理胸前蝴蝶结",
+        "en": "Adjusting her bow"
+      },
+      "description": "盘腿坐，双腿自然交叉，低着头，双手轻扶胸前的蝴蝶结认真整理。",
+      "width": 1254,
+      "height": 1254,
+      "alphaBBox": [
+        129,
+        17,
+        1127,
+        1239
+      ],
+      "sha256": "9048a5942350e07552ce47090b4e289bec69999e1c62d945932b421a504a4a0a"
+    },
+    {
+      "id": "swing-feet",
+      "file": "poses/desktop-pet-girl-25-swing-feet.png",
+      "number": 25,
+      "title": {
+        "zh": "坐着晃脚",
+        "en": "Swinging her feet"
+      },
+      "description": "盘腿坐，双腿自然交叉，脚尖交替轻轻点动，双手放在膝上，眼睛微微弯起。",
+      "width": 1254,
+      "height": 1254,
+      "alphaBBox": [
+        121,
+        17,
+        1136,
+        1237
+      ],
+      "sha256": "20e6e99829790fc3cd1e75dedc4c98705797d75dbf397daf60c042ba1205f721"
+    },
+    {
+      "id": "stretch-sitting",
+      "file": "poses/desktop-pet-girl-26-stretch-sitting.png",
+      "number": 26,
+      "title": {
+        "zh": "盘腿伸懒腰",
+        "en": "Stretching while sitting"
+      },
+      "description": "盘腿坐，双腿自然交叉，双臂向头顶伸直舒展，肩背向上拉长，眼睛半闭。",
+      "width": 1254,
+      "height": 1254,
+      "alphaBBox": [
+        148,
+        36,
+        1109,
+        1231
+      ],
+      "sha256": "54dda89c16e63451440eab156ceb623d2a59f1f97c2178c5c343219d5ebbd54a"
+    },
+    {
+      "id": "adjust-hat-corner",
+      "file": "poses/desktop-pet-girl-27-adjust-hat-corner.png",
+      "number": 27,
+      "title": {
+        "zh": "整理帽子小角",
+        "en": "Adjusting the corner of her hat"
+      },
+      "description": "盘腿坐，双腿自然交叉，双手抬起捏住帽子边缘或小角，低头认真调整。",
+      "width": 1254,
+      "height": 1254,
+      "alphaBBox": [
+        126,
+        35,
+        1127,
+        1238
+      ],
+      "sha256": "610787793e7fa227240956af649b933a809916370c45820a9348cb35a2a15da8"
+    },
+    {
+      "id": "put-on-shoes",
+      "file": "poses/desktop-pet-girl-28-put-on-shoes.png",
+      "number": 28,
+      "title": {
+        "zh": "盘腿坐着穿鞋",
+        "en": "Putting on her shoes"
+      },
+      "description": "盘腿坐，双腿自然交叉，一只脚轻轻抬起，双手扶着鞋面整理，头微微低下。",
+      "width": 1254,
+      "height": 1254,
+      "alphaBBox": [
+        114,
+        17,
+        1139,
+        1236
+      ],
+      "sha256": "d7f65a82549a7ab41a34d74e8e936bac584cff103b2592acf9120a615ab14979"
+    },
+    {
+      "id": "open-arms-goodnight",
+      "file": "poses/desktop-pet-girl-29-open-arms-goodnight.png",
+      "number": 29,
+      "title": {
+        "zh": "张开双臂迎接晚安",
+        "en": "Opening her arms for goodnight"
+      },
+      "description": "盘腿坐，双腿自然交叉，上身挺直，双臂向身体两侧轻轻张开，闭眼，神情安静柔和。",
+      "width": 1254,
+      "height": 1254,
+      "alphaBBox": [
+        37,
+        19,
+        1217,
+        1238
+      ],
+      "sha256": "8e61a93f41b49fcd5df3a13f141a124328b1f41186f51e1cb30ffec21ab1f021"
+    },
+    {
+      "id": "tiptoe-touch-star",
+      "file": "poses/desktop-pet-girl-30-tiptoe-touch-star.png",
+      "number": 30,
+      "title": {
+        "zh": "站立踮脚够星星灯",
+        "en": "On tiptoe reaching for a star"
+      },
+      "description": "自然站立，双脚轻轻踮起，一只手向上伸过头顶，指尖轻触上方的一颗小星星灯，另一只手自然垂在身侧，抬头，睁眼。",
+      "width": 1254,
+      "height": 1254,
+      "alphaBBox": [
+        338,
+        10,
+        889,
+        1237
+      ],
+      "sha256": "0ed509091371e0cedf2a64f7bc7f0be1e52cc14218ca5caccd799043abe7f12a"
+    },
+    {
+      "id": "look-back-hat",
+      "file": "poses/desktop-pet-girl-31-look-back-hat.png",
+      "number": 31,
+      "title": {
+        "zh": "站立扶帽檐回望",
+        "en": "Looking back while holding her hat"
+      },
+      "description": "自然站立，身体微微侧转，一只手扶住兜帽帽檐，头轻轻回转看向镜头，另一只手自然垂下，睁眼。",
+      "width": 1254,
+      "height": 1254,
+      "alphaBBox": [
+        365,
+        11,
+        884,
+        1243
+      ],
+      "sha256": "b58f472d21b9e1b4ef898f8b96188b411abc1b0daef6dcd77de2b07fde3d6a52"
+    },
+    {
+      "id": "walk-hold-hem",
+      "file": "poses/desktop-pet-girl-32-walk-hold-hem.png",
+      "number": 32,
+      "title": {
+        "zh": "站立提起裤脚小步走",
+        "en": "Walking while lifting her hem"
+      },
+      "description": "自然站立，双手轻轻提起睡衣裤脚，一只脚向前探出半步，像在小心地迈步，低头看脚下，睁眼。",
+      "width": 1254,
+      "height": 1254,
+      "alphaBBox": [
+        263,
+        12,
+        941,
+        1231
+      ],
+      "sha256": "75a1e1e600a7ed05eb0bbb996e3458cb3f816b68939a471475e546e0306e10da"
+    },
+    {
+      "id": "twirl",
+      "file": "poses/desktop-pet-girl-33-twirl.png",
+      "number": 33,
+      "title": {
+        "zh": "站立轻轻转身",
+        "en": "Spinning lightly"
+      },
+      "description": "自然站立，身体轻轻转向一侧，长发和睡衣衣摆随动作自然飘起，双臂放松，睁眼。",
+      "width": 1254,
+      "height": 1254,
+      "alphaBBox": [
+        256,
+        6,
+        915,
+        1247
+      ],
+      "sha256": "e2279f8bcc764f3a42a89c55fe5b6e174f1695fd1d2ec6681cfe4c20ecfc0f5c"
+    },
+    {
+      "id": "stand-sideways",
+      "file": "poses/desktop-pet-girl-34-stand-sideways.png",
+      "number": 34,
+      "title": {
+        "zh": "站立侧身",
+        "en": "Standing sideways"
+      },
+      "description": "自然站立，身体侧向镜头，双手在身前自然交叠，头微微侧转，表情安静柔和。",
+      "width": 1254,
+      "height": 1254,
+      "alphaBBox": [
+        405,
+        14,
+        837,
+        1240
+      ],
+      "sha256": "09ede78a4e0b6ce93350a6e950b56780258c6758dd466e9ab1eb71c89d23d34c"
+    },
+    {
+      "id": "squat-look-up",
+      "file": "poses/desktop-pet-girl-35-squat-look-up.png",
+      "number": 35,
+      "title": {
+        "zh": "蹲下抬头",
+        "en": "Squatting and looking up"
+      },
+      "description": "双膝弯曲自然蹲下，双脚踩稳，双手放在膝上，上身微微前倾，头轻轻抬起望向前方，睁眼。",
+      "width": 1254,
+      "height": 1254,
+      "alphaBBox": [
+        180,
+        15,
+        1080,
+        1235
+      ],
+      "sha256": "4b511ac3e2bf1c97209bfcfc71855f08eec21e5be07693e01ef3422d80f1b438"
+    }
+  ],
+  "groups": {
+    "idle": [
+      "stare",
+      "look-at-moon",
+      "look-at-palm",
+      "count-stars",
+      "look-up-leaning",
+      "look-afar",
+      "hands-behind-sit",
+      "swing-feet",
+      "look-back-hat",
+      "stand-sideways"
+    ],
+    "thinking": [
+      "one-hand-chin",
+      "two-hands-chin",
+      "count-stars",
+      "look-at-moon",
+      "look-at-palm",
+      "squat-look-up"
+    ],
+    "tool": [
+      "look-at-palm",
+      "count-stars",
+      "touch-hood-nose",
+      "adjust-star-badge",
+      "adjust-bow",
+      "adjust-hat-corner",
+      "put-on-shoes",
+      "tiptoe-touch-star",
+      "walk-hold-hem"
+    ],
+    "waiting": [
+      "hug-self",
+      "two-hands-chin",
+      "hands-behind-sit",
+      "look-back-hat",
+      "stand-sideways",
+      "squat-look-up"
+    ],
+    "asking": [
+      "one-hand-chin",
+      "wave",
+      "count-stars",
+      "squat-look-up",
+      "look-at-moon"
+    ],
+    "done": [
+      "wave",
+      "stretch-sitting",
+      "swing-feet",
+      "open-arms-goodnight",
+      "point-at-stars",
+      "twirl"
+    ],
+    "failed": [
+      "hug-self",
+      "squat-look-up",
+      "two-hands-chin",
+      "rub-eyes"
+    ],
+    "greet": [
+      "wave",
+      "rub-eyes",
+      "open-arms-goodnight",
+      "stretch-sitting"
+    ],
+    "sleep": [
+      "yawn",
+      "nod-off",
+      "doze-lean",
+      "curl-doze",
+      "blanket-sit",
+      "nap-cheek-hand",
+      "cheek-rest-hand",
+      "lie-forward-sleep"
+    ],
+    "pat": [
+      "touch-hood-nose",
+      "adjust-star-badge",
+      "adjust-hat-corner",
+      "wave"
+    ],
+    "click": [
+      "point-at-stars",
+      "count-stars",
+      "wave",
+      "swing-feet",
+      "open-arms-goodnight"
+    ],
+    "fidget": [
+      "touch-hood-nose",
+      "adjust-star-badge",
+      "adjust-bow",
+      "adjust-hat-corner",
+      "put-on-shoes",
+      "tiptoe-touch-star",
+      "walk-hold-hem",
+      "twirl"
+    ],
+    "wake": [
+      "rub-eyes",
+      "yawn",
+      "stretch-sitting"
+    ]
+  },
+  "weights": {
+    "idle": {
+      "stare": 3,
+      "look-at-moon": 2
+    },
+    "thinking": {
+      "one-hand-chin": 2
+    },
+    "waiting": {
+      "two-hands-chin": 2
+    },
+    "done": {
+      "wave": 2,
+      "open-arms-goodnight": 2
+    },
+    "failed": {
+      "hug-self": 2
+    },
+    "greet": {
+      "wave": 2
+    },
+    "sleep": {
+      "nod-off": 2,
+      "doze-lean": 2
+    },
+    "pat": {
+      "touch-hood-nose": 2
+    },
+    "wake": {
+      "rub-eyes": 2
+    }
+  },
+  "phases": {
+    "idle": "idle",
+    "thinking": "thinking",
+    "tool": "tool",
+    "waiting": "waiting",
+    "asking": "asking",
+    "done": "done",
+    "failed": "failed"
+  },
+  "interactions": {
+    "greet": "greet",
+    "click": "click",
+    "pat": "pat",
+    "fidget": "fidget",
+    "sleep": "sleep",
+    "wake": "wake"
+  }
+}

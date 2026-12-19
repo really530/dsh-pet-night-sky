@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Night-sky pet",
+    "description": "Adds a night-sky-girl page pet driven by 35 illustrated poses. She changes pose for thinking, tool use, waiting, completion, and failure; slowly varies her pose and plays little activities while idle; and reacts to clicks and head pats. Drag to move her and use Settings to adjust size, timing, bubbles, and motion. Right-click her to pick another pose, pat her head, put her to sleep, or hide her. The poses are still illustrations, not a rigged Live2D model or continuous animation. Images and the activity stream are served only on the local loopback interface of this DSH."
+  }
+}
