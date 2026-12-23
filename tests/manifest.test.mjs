@@ -57,7 +57,7 @@ test('every pose is assigned to a real group and every category stays usable', (
   for (const [name, group] of Object.entries(manifest.interactions)) {
     assert.ok(manifest.groups[group], `interaction ${name} references missing group ${group}`)
   }
-  assert.ok(manifest.groups.idle.length >= 3)
+  assert.deepEqual([...manifest.groups.idle].sort(), [...poseIds].sort())
   for (const phase of ['thinking', 'tool', 'waiting', 'asking', 'done', 'failed']) {
     assert.ok(manifest.phases[phase], `missing phase ${phase}`)
   }

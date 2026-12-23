@@ -67,7 +67,7 @@ routes = createDesktopRoutes({ controller, manifest, root, hub })
 
 let failed
 try {
-  const opened = controller.open({
+  const opened = await controller.open({
     size: 300,
     oldPoseOpacity: 20,
     bubbles: true,

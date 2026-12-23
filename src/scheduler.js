@@ -37,6 +37,28 @@ export function poseForGroup(manifest, groupName, options = {}) {
   })
 }
 
+// Each idle cycle visits every pose once. Keep the queue across temporary
+// reactions and phase changes; those retain their own weighted groups.
+export function createIdlePosePicker(random = Math.random) {
+  let group
+  let remaining = []
+  return (manifest, avoid) => {
+    const next = manifest?.groups?.idle
+    if (next !== group) {
+      group = next
+      remaining = []
+    }
+    if (!group?.length) return undefined
+    // A temporary reaction may already have displayed the last pending pose.
+    // Count that visible pose rather than immediately showing it again.
+    if (remaining.length === 1 && remaining[0] === avoid) remaining = []
+    if (remaining.length === 0) remaining = [...group]
+    const id = pickPose(remaining, { avoid, random })
+    remaining = remaining.filter((member) => member !== id)
+    return id
+  }
+}
+
 export function groupForPhase(manifest, phase) {
   return manifest?.phases?.[phase] ?? 'idle'
 }

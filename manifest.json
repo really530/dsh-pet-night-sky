@@ -28,7 +28,7 @@
         1116,
         1238
       ],
-      "sha256": "2a46a90c99bfe4340ae4e08b5a6a3381e7ef43ebf8aa156bcabcfd53d9f508e0"
+      "sha256": "0f4c97ddae37b197b50bb48f182cf8b372cc17d7967b179edb1483275893bcdd"
     },
     {
       "id": "stare",
@@ -180,7 +180,7 @@
         1186,
         1244
       ],
-      "sha256": "7c38e73eb14c1ca3784401721df5d84f4af3021eb07f5eac14345d389c8e044c"
+      "sha256": "7c07ce37ccc80846c48f165ebc68f00d2341d90a02a1a7c3b936009ecc4ee5c9"
     },
     {
       "id": "look-at-palm",
@@ -218,7 +218,7 @@
         1122,
         1241
       ],
-      "sha256": "c234c8b1f76ea8b91dbbb4576cc96f5169987b068f920acc045705188f43fd0b"
+      "sha256": "f4d12401ba4ad92380a09eac064540ea47419d4b9d9b8f86e550f7ae9be23fa1"
     },
     {
       "id": "count-stars",
@@ -349,9 +349,9 @@
         123,
         6,
         1132,
-        1246
+        1245
       ],
-      "sha256": "3d6941ff94e919119539a8537085fe7a8ef3094b95c6a94d38898eff91f5429d"
+      "sha256": "6061499320df2b66d3950bc6ce9a363cd219174cb64bbb1614dff971a27a6902"
     },
     {
       "id": "touch-hood-nose",
@@ -446,7 +446,7 @@
         1135,
         1241
       ],
-      "sha256": "dfe122f97187fa7e3ce60ef6c6c2f8ff8369859482c0d02a38ac2e496fce33d2"
+      "sha256": "367c538fa10a4831d6c2eedb32d2607fce355903f297b1f4a0179de22ab1a51a"
     },
     {
       "id": "adjust-bow",
@@ -480,11 +480,11 @@
       "height": 1254,
       "alphaBBox": [
         121,
-        17,
+        18,
         1136,
         1237
       ],
-      "sha256": "20e6e99829790fc3cd1e75dedc4c98705797d75dbf397daf60c042ba1205f721"
+      "sha256": "298dc889af32e78f3196c951847a57a6a8645bf9ef79c448b5c840386d563611"
     },
     {
       "id": "stretch-sitting",
@@ -498,12 +498,12 @@
       "width": 1254,
       "height": 1254,
       "alphaBBox": [
-        148,
+        149,
         36,
-        1109,
+        1108,
         1231
       ],
-      "sha256": "54dda89c16e63451440eab156ceb623d2a59f1f97c2178c5c343219d5ebbd54a"
+      "sha256": "94453aadb8b2024c49d0433617374d8678e18c48d703e3b02866c9c9e452f92f"
     },
     {
       "id": "adjust-hat-corner",
@@ -537,11 +537,11 @@
       "height": 1254,
       "alphaBBox": [
         114,
-        17,
+        18,
         1139,
-        1236
+        1235
       ],
-      "sha256": "d7f65a82549a7ab41a34d74e8e936bac584cff103b2592acf9120a615ab14979"
+      "sha256": "88570b24e7e8d773a324a18f2850bfb970a82b24808fc33c86d86163788c5260"
     },
     {
       "id": "open-arms-goodnight",
@@ -560,7 +560,7 @@
         1217,
         1238
       ],
-      "sha256": "8e61a93f41b49fcd5df3a13f141a124328b1f41186f51e1cb30ffec21ab1f021"
+      "sha256": "0c41a0f0c6f5d1317aa07142b4486e30ce9bf91772a8bdebad8424530e9c25be"
     },
     {
       "id": "tiptoe-touch-star",
@@ -574,12 +574,12 @@
       "width": 1254,
       "height": 1254,
       "alphaBBox": [
-        338,
-        10,
+        339,
+        11,
         889,
         1237
       ],
-      "sha256": "0ed509091371e0cedf2a64f7bc7f0be1e52cc14218ca5caccd799043abe7f12a"
+      "sha256": "e67919aa2616496154ebd6420b1031d20911a15674a47590f0ec44b9657ea315"
     },
     {
       "id": "look-back-hat",
@@ -613,11 +613,11 @@
       "height": 1254,
       "alphaBBox": [
         263,
-        12,
-        941,
+        13,
+        940,
         1231
       ],
-      "sha256": "75a1e1e600a7ed05eb0bbb996e3458cb3f816b68939a471475e546e0306e10da"
+      "sha256": "462769195a7f8889cd68f25cb7d5d6189c0a6c174ffdb1dc9571b0d9cab7a4c4"
     },
     {
       "id": "twirl",
@@ -636,7 +636,7 @@
         915,
         1247
       ],
-      "sha256": "e2279f8bcc764f3a42a89c55fe5b6e174f1695fd1d2ec6681cfe4c20ecfc0f5c"
+      "sha256": "bfa3d30ce078e229038c9ab837d3075ceb28fda96d6b6f20d782b3b42c178b2a"
     },
     {
       "id": "stand-sideways",
@@ -679,16 +679,41 @@
   ],
   "groups": {
     "idle": [
+      "yawn",
       "stare",
+      "rub-eyes",
+      "nod-off",
+      "doze-lean",
+      "curl-doze",
+      "blanket-sit",
+      "nap-cheek-hand",
       "look-at-moon",
       "look-at-palm",
+      "point-at-stars",
       "count-stars",
+      "one-hand-chin",
+      "two-hands-chin",
       "look-up-leaning",
       "look-afar",
+      "hug-self",
+      "cheek-rest-hand",
+      "touch-hood-nose",
+      "adjust-star-badge",
+      "lie-forward-sleep",
       "hands-behind-sit",
+      "wave",
+      "adjust-bow",
       "swing-feet",
+      "stretch-sitting",
+      "adjust-hat-corner",
+      "put-on-shoes",
+      "open-arms-goodnight",
+      "tiptoe-touch-star",
       "look-back-hat",
-      "stand-sideways"
+      "walk-hold-hem",
+      "twirl",
+      "stand-sideways",
+      "squat-look-up"
     ],
     "thinking": [
       "one-hand-chin",
@@ -784,10 +809,6 @@
     ]
   },
   "weights": {
-    "idle": {
-      "stare": 3,
-      "look-at-moon": 2
-    },
     "thinking": {
       "one-hand-chin": 2
     },

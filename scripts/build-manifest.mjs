@@ -47,10 +47,7 @@ const titleEn = {
 }
 
 const groups = {
-  idle: [
-    'stare', 'look-at-moon', 'look-at-palm', 'count-stars', 'look-up-leaning',
-    'look-afar', 'hands-behind-sit', 'swing-feet', 'look-back-hat', 'stand-sideways',
-  ],
+  idle: source.map((row) => poseId(row.file)),
   thinking: [
     'one-hand-chin', 'two-hands-chin', 'count-stars', 'look-at-moon',
     'look-at-palm', 'squat-look-up',
@@ -86,7 +83,6 @@ const groups = {
 
 // A higher weight means "pick me more often"; unlisted members have weight 1.
 const weights = {
-  idle: { stare: 3, 'look-at-moon': 2 },
   thinking: { 'one-hand-chin': 2 },
   waiting: { 'two-hands-chin': 2 },
   done: { wave: 2, 'open-arms-goodnight': 2 },

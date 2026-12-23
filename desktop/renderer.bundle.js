@@ -25,13 +25,15 @@
     "settings.size": "\u5927\u5C0F",
     "settings.idle": "\u5F85\u673A\u65F6\u6162\u6162\u6362\u59FF\u52BF",
     "settings.idleEvery": "\u6362\u59FF\u52BF\u95F4\u9694",
-    "settings.idleHint": "\u53EA\u5728\u4F1A\u8BDD\u7A7A\u95F2\u4E14\u5979\u6CA1\u6709\u5728\u505A\u5C0F\u52A8\u4F5C\u65F6\u751F\u6548\u3002",
+    "settings.workEvery": "\u5DE5\u4F5C\u72B6\u6001\u6362\u59FF\u52BF\u95F4\u9694",
+    "settings.workHint": "\u9650\u5236 AI \u601D\u8003\u548C\u4F7F\u7528\u5DE5\u5177\u65F6\u7684\u81EA\u52A8\u6362\u59FF\u52BF\u8282\u594F\u3002\u5B8C\u6210\u3001\u5931\u8D25\u548C\u7B49\u5F85\u786E\u8BA4\u4ECD\u5373\u65F6\u663E\u793A\u3002\u684C\u9762\u6A21\u5F0F\u4E0B\u8BF7\u5148\u5173\u95ED\u5E76\u7B49\u5F85\u7A97\u53E3\u9000\u51FA\uFF0C\u518D\u91CD\u65B0\u5F00\u542F\u3002",
+    "settings.idleHint": "\u4F1A\u8BDD\u7A7A\u95F2\u4E14\u5979\u6CA1\u6709\u5728\u505A\u5C0F\u52A8\u4F5C\u65F6\uFF0C\u968F\u673A\u8F6E\u64AD\u5168\u90E8 35 \u5F20\u59FF\u52BF\uFF0C\u6BCF\u8F6E\u4E0D\u91CD\u590D\u3002",
     "settings.fidget": "\u7A7A\u95F2\u65F6\u505A\u5C0F\u52A8\u4F5C",
     "settings.fidgetEvery": "\u5C0F\u52A8\u4F5C\u95F4\u9694",
     "settings.fidgetHint": "\u6574\u7406\u5E3D\u6A90\u3001\u6570\u661F\u661F\uFF0C\u6216\u8005\u5728\u539F\u5730\u8F6C\u4E00\u5C0F\u5708\u3002",
     "settings.bubbles": "\u663E\u793A\u6C14\u6CE1",
     "settings.reduceMotion": "\u51CF\u5C11\u52A8\u6001\u6548\u679C",
-    "settings.reduceMotionHint": "\u5173\u95ED\u6DE1\u5165\u6DE1\u51FA\u3001\u6D6E\u52A8\u548C\u83DC\u5355\u52A8\u753B\u3002",
+    "settings.reduceMotionHint": "\u5173\u95ED\u6DE1\u5165\u6DE1\u51FA\u3001\u6D6E\u52A8\u548C\u83DC\u5355\u52A8\u753B\uFF0C\u5E76\u6682\u505C\u81EA\u52A8\u6362\u59FF\u52BF\u548C\u5C0F\u52A8\u4F5C\u3002",
     "settings.oldPoseOpacity": "\u65E7\u56FE\u6DE1\u51FA\u7EC8\u70B9",
     "settings.oldPoseOpacityHint": "0% \u4E3A\u5B8C\u5168\u6DE1\u51FA\uFF1B\u6570\u503C\u8D8A\u9AD8\uFF0C\u4E0A\u4E00\u5F20\u59FF\u6001\u7684\u6DE1\u5F71\u4FDD\u7559\u5F97\u8D8A\u591A\uFF0C\u5207\u6362\u65F6\u4E5F\u66F4\u4E0D\u5BB9\u6613\u900F\u51FA\u9875\u9762\u6587\u5B57\u3002",
     "settings.reset": "\u6062\u590D\u9ED8\u8BA4\u8BBE\u7F6E",
@@ -93,13 +95,15 @@
     "settings.size": "Size",
     "settings.idle": "Change pose slowly while idle",
     "settings.idleEvery": "Pose interval",
-    "settings.idleHint": "Only runs while the session is idle and she is not doing a little activity.",
+    "settings.workEvery": "Working pose interval",
+    "settings.workHint": "Limits automatic changes between thinking and tool poses. Completion, failure and confirmation requests are still shown immediately. In desktop mode, turn it off, wait for the window to close, then turn it on again.",
+    "settings.idleHint": "While the session is idle and she is not doing a little activity, rotates through all 35 poses in random order without repeats in each cycle.",
     "settings.fidget": "Little activities while idle",
     "settings.fidgetEvery": "Activity interval",
     "settings.fidgetHint": "Adjusts her hat, counts stars, or gives a little twirl.",
     "settings.bubbles": "Show speech bubbles",
     "settings.reduceMotion": "Reduce motion",
-    "settings.reduceMotionHint": "Turns off fades, floating, and menu animations.",
+    "settings.reduceMotionHint": "Turns off fades, floating, and menu animations, and pauses automatic pose rotation and little activities.",
     "settings.oldPoseOpacity": "Old pose fade-out end",
     "settings.oldPoseOpacityHint": "0% fades the old pose out completely. Higher values keep more of the previous pose and reduce page text showing through during the swap.",
     "settings.reset": "Reset to defaults",
@@ -249,14 +253,75 @@
       random: options.random
     });
   }
+  function createIdlePosePicker(random = Math.random) {
+    let group;
+    let remaining = [];
+    return (manifest2, avoid) => {
+      const next = manifest2?.groups?.idle;
+      if (next !== group) {
+        group = next;
+        remaining = [];
+      }
+      if (!group?.length) return void 0;
+      if (remaining.length === 1 && remaining[0] === avoid) remaining = [];
+      if (remaining.length === 0) remaining = [...group];
+      const id = pickPose(remaining, { avoid, random });
+      remaining = remaining.filter((member) => member !== id);
+      return id;
+    };
+  }
   function groupForPhase(manifest2, phase) {
     return manifest2?.phases?.[phase] ?? "idle";
+  }
+
+  // src/phase-pacer.js
+  var phases = /* @__PURE__ */ new Set(["idle", "thinking", "tool", "waiting", "asking", "done", "failed"]);
+  var working = (phase) => phase === "thinking" || phase === "tool";
+  var systemClock = { now: () => Date.now(), set: (fn, ms) => setTimeout(fn, ms), clear: (id) => clearTimeout(id) };
+  function createPhasePacer(show, intervalMs, clock = systemClock) {
+    let displayed = "idle";
+    let latest = displayed;
+    let shownAt = clock.now();
+    let timer;
+    const cancel = () => {
+      if (timer !== void 0) clock.clear(timer);
+      timer = void 0;
+    };
+    const flush = () => {
+      cancel();
+      if (latest === displayed) return;
+      if (working(displayed) && working(latest)) {
+        const delay = intervalMs() - (clock.now() - shownAt);
+        if (delay > 0) {
+          timer = clock.set(flush, delay);
+          return;
+        }
+      }
+      displayed = latest;
+      shownAt = clock.now();
+      show(displayed);
+    };
+    return {
+      update(phase) {
+        if (!phases.has(phase)) return;
+        latest = phase;
+        flush();
+      },
+      refresh: flush,
+      markShown(phase) {
+        if (phase !== displayed || !working(phase)) return;
+        shownAt = clock.now();
+        flush();
+      },
+      dispose: cancel
+    };
   }
 
   // src/settings.js
   var SETTINGS_LIMITS = Object.freeze({
     size: { min: 200, max: 520 },
     idleEverySec: { min: 8, max: 120 },
+    workEverySec: { min: 5, max: 60 },
     fidgetEverySec: { min: 15, max: 240 },
     oldPoseOpacity: { min: 0, max: 100 }
   });
@@ -269,6 +334,7 @@
     y: null,
     idleRotation: true,
     idleEverySec: 22,
+    workEverySec: 12,
     fidgetEnabled: true,
     fidgetEverySec: 42,
     bubbles: true,
@@ -276,7 +342,7 @@
     oldPoseOpacity: 20
   });
   var boolKeys = ["desktopMode", "visible", "idleRotation", "fidgetEnabled", "bubbles", "reduceMotion"];
-  var numberKeys = ["size", "idleEverySec", "fidgetEverySec", "oldPoseOpacity"];
+  var numberKeys = ["size", "idleEverySec", "workEverySec", "fidgetEverySec", "oldPoseOpacity"];
   function clamp(value, min, max) {
     return Math.min(max, Math.max(min, value));
   }
@@ -728,12 +794,14 @@
     return t(`line.${intent}.${1 + Math.floor(Math.random() * count)}`);
   }
   var manifest;
+  var pickIdlePose = createIdlePosePicker();
   var poseById = /* @__PURE__ */ new Map();
   var currentId = null;
   var currentPose = null;
   var currentMask = null;
   var displayGroup = "greet";
   var hostPhase = "idle";
+  var phasePacer = createPhasePacer(onHostPhase, () => settings.workEverySec * 1e3);
   var reactionActive = true;
   var manualSleep = false;
   var reactionTimer = null;
@@ -848,13 +916,11 @@
     } catch {
       hit.style.pointerEvents = "none";
     }
-    schedulePassive();
   }
   function applyGroup(groupName, options = {}) {
     if (!manifest) return;
-    const id = poseForGroup(manifest, groupName, {
-      avoid: options.avoid === false ? void 0 : currentId
-    });
+    const avoid = options.avoid === false ? void 0 : currentId;
+    const id = groupName === "idle" ? pickIdlePose(manifest, avoid) : poseForGroup(manifest, groupName, { avoid });
     if (id === void 0) return;
     displayGroup = groupName;
     void selectPose(id);
@@ -865,6 +931,7 @@
   function applyBase() {
     if (!manifest || reactionActive) return;
     applyGroup(currentBaseGroup());
+    if (!manualSleep) phasePacer.markShown(hostPhase);
   }
   function clearReaction() {
     if (reactionTimer !== null) {
@@ -960,7 +1027,7 @@
     if (nextIdleAt === 0) nextIdleAt = now + settings.idleEverySec * 1e3 * (0.8 + Math.random() * 0.4);
     if (nextFidgetAt === 0) nextFidgetAt = now + settings.fidgetEverySec * 1e3 * (0.75 + Math.random() * 0.5);
     if (settings.idleRotation && now >= nextIdleAt) {
-      const id = poseForGroup(manifest, "idle", { avoid: currentId });
+      const id = pickIdlePose(manifest, currentId);
       if (id !== void 0) void selectPose(id);
       nextIdleAt = 0;
       return;
@@ -1072,10 +1139,14 @@
     }, 3600);
     try {
       const source = new EventSource(api("events"));
+      window.addEventListener("pagehide", () => {
+        source.close();
+        phasePacer.dispose();
+      }, { once: true });
       source.onmessage = (event) => {
         try {
           const payload = JSON.parse(event.data);
-          if (typeof payload?.phase === "string") onHostPhase(payload.phase);
+          if (typeof payload?.phase === "string") phasePacer.update(payload.phase);
         } catch {
         }
       };

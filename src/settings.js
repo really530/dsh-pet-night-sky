@@ -3,6 +3,7 @@ export const SETTINGS_KEY = 'dsh-night-sky-pet.settings.v1'
 export const SETTINGS_LIMITS = Object.freeze({
   size: { min: 200, max: 520 },
   idleEverySec: { min: 8, max: 120 },
+  workEverySec: { min: 5, max: 60 },
   fidgetEverySec: { min: 15, max: 240 },
   oldPoseOpacity: { min: 0, max: 100 },
 })
@@ -16,6 +17,7 @@ export const DEFAULT_SETTINGS = Object.freeze({
   y: null,
   idleRotation: true,
   idleEverySec: 22,
+  workEverySec: 12,
   fidgetEnabled: true,
   fidgetEverySec: 42,
   bubbles: true,
@@ -24,7 +26,7 @@ export const DEFAULT_SETTINGS = Object.freeze({
 })
 
 const boolKeys = ['desktopMode', 'visible', 'idleRotation', 'fidgetEnabled', 'bubbles', 'reduceMotion']
-const numberKeys = ['size', 'idleEverySec', 'fidgetEverySec', 'oldPoseOpacity']
+const numberKeys = ['size', 'idleEverySec', 'workEverySec', 'fidgetEverySec', 'oldPoseOpacity']
 
 function clamp(value, min, max) {
   return Math.min(max, Math.max(min, value))

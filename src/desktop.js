@@ -1,7 +1,8 @@
 import { EN, LINE_INTENTS, ZH } from './i18n.js'
 import { DESKTOP_PAD_TOP } from './desktop-layout.js'
 import { alphaRuns, fallbackMask, runsToPath } from './mask.js'
-import { groupForPhase, poseForGroup } from './scheduler.js'
+import { createIdlePosePicker, groupForPhase, poseForGroup } from './scheduler.js'
+import { createPhasePacer } from './phase-pacer.js'
 import { DEFAULT_SETTINGS, sanitizeSettings } from './settings.js'
 import { CSS } from './styles.js'
 
@@ -113,12 +114,14 @@ function lineFor(intent) {
 }
 
 let manifest
+const pickIdlePose = createIdlePosePicker()
 let poseById = new Map()
 let currentId = null
 let currentPose = null
 let currentMask = null
 let displayGroup = 'greet'
 let hostPhase = 'idle'
+const phasePacer = createPhasePacer(onHostPhase, () => settings.workEverySec * 1000)
 let reactionActive = true
 let manualSleep = false
 let reactionTimer = null
@@ -259,14 +262,14 @@ async function selectPose(id, options = {}) {
   } catch {
     hit.style.pointerEvents = 'none'
   }
-  schedulePassive()
 }
 
 function applyGroup(groupName, options = {}) {
   if (!manifest) return
-  const id = poseForGroup(manifest, groupName, {
-    avoid: options.avoid === false ? undefined : currentId,
-  })
+  const avoid = options.avoid === false ? undefined : currentId
+  const id = groupName === 'idle'
+    ? pickIdlePose(manifest, avoid)
+    : poseForGroup(manifest, groupName, { avoid })
   if (id === undefined) return
   displayGroup = groupName
   void selectPose(id)
@@ -279,6 +282,7 @@ function currentBaseGroup() {
 function applyBase() {
   if (!manifest || reactionActive) return
   applyGroup(currentBaseGroup())
+  if (!manualSleep) phasePacer.markShown(hostPhase)
 }
 
 function clearReaction() {
@@ -382,7 +386,7 @@ function passiveTick() {
   if (nextIdleAt === 0) nextIdleAt = now + settings.idleEverySec * 1000 * (0.8 + Math.random() * 0.4)
   if (nextFidgetAt === 0) nextFidgetAt = now + settings.fidgetEverySec * 1000 * (0.75 + Math.random() * 0.5)
   if (settings.idleRotation && now >= nextIdleAt) {
-    const id = poseForGroup(manifest, 'idle', { avoid: currentId })
+    const id = pickIdlePose(manifest, currentId)
     if (id !== undefined) void selectPose(id)
     nextIdleAt = 0
     return
@@ -506,10 +510,14 @@ async function start() {
 
   try {
     const source = new EventSource(api('events'))
+    window.addEventListener('pagehide', () => {
+      source.close()
+      phasePacer.dispose()
+    }, { once: true })
     source.onmessage = (event) => {
       try {
         const payload = JSON.parse(event.data)
-        if (typeof payload?.phase === 'string') onHostPhase(payload.phase)
+        if (typeof payload?.phase === 'string') phasePacer.update(payload.phase)
       } catch {
         // Ignore a malformed frame; the EventSource reconnects natively.
       }

@@ -22,6 +22,7 @@ test('settings are sanitized and ranges are clamped', () => {
     visible: 'yes',
     size: 999,
     idleEverySec: 1,
+    workEverySec: 999,
     fidgetEverySec: 999,
     oldPoseOpacity: 150,
     x: '12.4',
@@ -33,6 +34,7 @@ test('settings are sanitized and ranges are clamped', () => {
   assert.equal(value.desktopMode, true)
   assert.equal(value.size, 520)
   assert.equal(value.idleEverySec, 8)
+  assert.equal(value.workEverySec, 60)
   assert.equal(value.fidgetEverySec, 240)
   assert.equal(value.oldPoseOpacity, 100)
   assert.equal(value.x, 12)
@@ -55,6 +57,7 @@ test('existing stored settings receive the new fade endpoint default', () => {
   assert.equal(settings.size, 360)
   assert.equal(settings.bubbles, false)
   assert.equal(settings.oldPoseOpacity, DEFAULT_SETTINGS.oldPoseOpacity)
+  assert.equal(settings.workEverySec, 12)
   assert.equal(settings.desktopMode, true)
 })
 

@@ -63,8 +63,68 @@ window.__ModuleLoader__.load({
         random: options.random
       });
     }
+    function createIdlePosePicker(random = Math.random) {
+      let group;
+      let remaining = [];
+      return (manifest, avoid) => {
+        const next = manifest?.groups?.idle;
+        if (next !== group) {
+          group = next;
+          remaining = [];
+        }
+        if (!group?.length) return void 0;
+        if (remaining.length === 1 && remaining[0] === avoid) remaining = [];
+        if (remaining.length === 0) remaining = [...group];
+        const id = pickPose(remaining, { avoid, random });
+        remaining = remaining.filter((member) => member !== id);
+        return id;
+      };
+    }
     function groupForPhase(manifest, phase) {
       return manifest?.phases?.[phase] ?? "idle";
+    }
+
+    // src/phase-pacer.js
+    var phases = /* @__PURE__ */ new Set(["idle", "thinking", "tool", "waiting", "asking", "done", "failed"]);
+    var working = (phase) => phase === "thinking" || phase === "tool";
+    var systemClock = { now: () => Date.now(), set: (fn, ms) => setTimeout(fn, ms), clear: (id) => clearTimeout(id) };
+    function createPhasePacer(show, intervalMs, clock = systemClock) {
+      let displayed = "idle";
+      let latest = displayed;
+      let shownAt = clock.now();
+      let timer;
+      const cancel = () => {
+        if (timer !== void 0) clock.clear(timer);
+        timer = void 0;
+      };
+      const flush = () => {
+        cancel();
+        if (latest === displayed) return;
+        if (working(displayed) && working(latest)) {
+          const delay = intervalMs() - (clock.now() - shownAt);
+          if (delay > 0) {
+            timer = clock.set(flush, delay);
+            return;
+          }
+        }
+        displayed = latest;
+        shownAt = clock.now();
+        show(displayed);
+      };
+      return {
+        update(phase) {
+          if (!phases.has(phase)) return;
+          latest = phase;
+          flush();
+        },
+        refresh: flush,
+        markShown(phase) {
+          if (phase !== displayed || !working(phase)) return;
+          shownAt = clock.now();
+          flush();
+        },
+        dispose: cancel
+      };
     }
 
     // src/settings.js
@@ -72,6 +132,7 @@ window.__ModuleLoader__.load({
     var SETTINGS_LIMITS = Object.freeze({
       size: { min: 200, max: 520 },
       idleEverySec: { min: 8, max: 120 },
+      workEverySec: { min: 5, max: 60 },
       fidgetEverySec: { min: 15, max: 240 },
       oldPoseOpacity: { min: 0, max: 100 }
     });
@@ -84,6 +145,7 @@ window.__ModuleLoader__.load({
       y: null,
       idleRotation: true,
       idleEverySec: 22,
+      workEverySec: 12,
       fidgetEnabled: true,
       fidgetEverySec: 42,
       bubbles: true,
@@ -91,7 +153,7 @@ window.__ModuleLoader__.load({
       oldPoseOpacity: 20
     });
     var boolKeys = ["desktopMode", "visible", "idleRotation", "fidgetEnabled", "bubbles", "reduceMotion"];
-    var numberKeys = ["size", "idleEverySec", "fidgetEverySec", "oldPoseOpacity"];
+    var numberKeys = ["size", "idleEverySec", "workEverySec", "fidgetEverySec", "oldPoseOpacity"];
     function clamp(value, min, max) {
       return Math.min(max, Math.max(min, value));
     }
@@ -525,13 +587,15 @@ window.__ModuleLoader__.load({
       "settings.size": "\u5927\u5C0F",
       "settings.idle": "\u5F85\u673A\u65F6\u6162\u6162\u6362\u59FF\u52BF",
       "settings.idleEvery": "\u6362\u59FF\u52BF\u95F4\u9694",
-      "settings.idleHint": "\u53EA\u5728\u4F1A\u8BDD\u7A7A\u95F2\u4E14\u5979\u6CA1\u6709\u5728\u505A\u5C0F\u52A8\u4F5C\u65F6\u751F\u6548\u3002",
+      "settings.workEvery": "\u5DE5\u4F5C\u72B6\u6001\u6362\u59FF\u52BF\u95F4\u9694",
+      "settings.workHint": "\u9650\u5236 AI \u601D\u8003\u548C\u4F7F\u7528\u5DE5\u5177\u65F6\u7684\u81EA\u52A8\u6362\u59FF\u52BF\u8282\u594F\u3002\u5B8C\u6210\u3001\u5931\u8D25\u548C\u7B49\u5F85\u786E\u8BA4\u4ECD\u5373\u65F6\u663E\u793A\u3002\u684C\u9762\u6A21\u5F0F\u4E0B\u8BF7\u5148\u5173\u95ED\u5E76\u7B49\u5F85\u7A97\u53E3\u9000\u51FA\uFF0C\u518D\u91CD\u65B0\u5F00\u542F\u3002",
+      "settings.idleHint": "\u4F1A\u8BDD\u7A7A\u95F2\u4E14\u5979\u6CA1\u6709\u5728\u505A\u5C0F\u52A8\u4F5C\u65F6\uFF0C\u968F\u673A\u8F6E\u64AD\u5168\u90E8 35 \u5F20\u59FF\u52BF\uFF0C\u6BCF\u8F6E\u4E0D\u91CD\u590D\u3002",
       "settings.fidget": "\u7A7A\u95F2\u65F6\u505A\u5C0F\u52A8\u4F5C",
       "settings.fidgetEvery": "\u5C0F\u52A8\u4F5C\u95F4\u9694",
       "settings.fidgetHint": "\u6574\u7406\u5E3D\u6A90\u3001\u6570\u661F\u661F\uFF0C\u6216\u8005\u5728\u539F\u5730\u8F6C\u4E00\u5C0F\u5708\u3002",
       "settings.bubbles": "\u663E\u793A\u6C14\u6CE1",
       "settings.reduceMotion": "\u51CF\u5C11\u52A8\u6001\u6548\u679C",
-      "settings.reduceMotionHint": "\u5173\u95ED\u6DE1\u5165\u6DE1\u51FA\u3001\u6D6E\u52A8\u548C\u83DC\u5355\u52A8\u753B\u3002",
+      "settings.reduceMotionHint": "\u5173\u95ED\u6DE1\u5165\u6DE1\u51FA\u3001\u6D6E\u52A8\u548C\u83DC\u5355\u52A8\u753B\uFF0C\u5E76\u6682\u505C\u81EA\u52A8\u6362\u59FF\u52BF\u548C\u5C0F\u52A8\u4F5C\u3002",
       "settings.oldPoseOpacity": "\u65E7\u56FE\u6DE1\u51FA\u7EC8\u70B9",
       "settings.oldPoseOpacityHint": "0% \u4E3A\u5B8C\u5168\u6DE1\u51FA\uFF1B\u6570\u503C\u8D8A\u9AD8\uFF0C\u4E0A\u4E00\u5F20\u59FF\u6001\u7684\u6DE1\u5F71\u4FDD\u7559\u5F97\u8D8A\u591A\uFF0C\u5207\u6362\u65F6\u4E5F\u66F4\u4E0D\u5BB9\u6613\u900F\u51FA\u9875\u9762\u6587\u5B57\u3002",
       "settings.reset": "\u6062\u590D\u9ED8\u8BA4\u8BBE\u7F6E",
@@ -593,13 +657,15 @@ window.__ModuleLoader__.load({
       "settings.size": "Size",
       "settings.idle": "Change pose slowly while idle",
       "settings.idleEvery": "Pose interval",
-      "settings.idleHint": "Only runs while the session is idle and she is not doing a little activity.",
+      "settings.workEvery": "Working pose interval",
+      "settings.workHint": "Limits automatic changes between thinking and tool poses. Completion, failure and confirmation requests are still shown immediately. In desktop mode, turn it off, wait for the window to close, then turn it on again.",
+      "settings.idleHint": "While the session is idle and she is not doing a little activity, rotates through all 35 poses in random order without repeats in each cycle.",
       "settings.fidget": "Little activities while idle",
       "settings.fidgetEvery": "Activity interval",
       "settings.fidgetHint": "Adjusts her hat, counts stars, or gives a little twirl.",
       "settings.bubbles": "Show speech bubbles",
       "settings.reduceMotion": "Reduce motion",
-      "settings.reduceMotionHint": "Turns off fades, floating, and menu animations.",
+      "settings.reduceMotionHint": "Turns off fades, floating, and menu animations, and pauses automatic pose rotation and little activities.",
       "settings.oldPoseOpacity": "Old pose fade-out end",
       "settings.oldPoseOpacityHint": "0% fades the old pose out completely. Higher values keep more of the previous pose and reduce page text showing through during the swap.",
       "settings.reset": "Reset to defaults",
@@ -744,7 +810,12 @@ window.__ModuleLoader__.load({
     }
     function useStore(store) {
       const [state, setState] = (0, import_react.useState)(() => store.get());
-      (0, import_react.useEffect)(() => store.subscribe(() => setState(store.get())), [store]);
+      (0, import_react.useEffect)(() => {
+        const refresh = () => setState(store.get());
+        const dispose = store.subscribe(refresh);
+        refresh();
+        return dispose;
+      }, [store]);
       return state;
     }
     function useLocaleSnapshot(locale) {
@@ -802,8 +873,9 @@ window.__ModuleLoader__.load({
       }, [attempt]);
       return { ...state, retry: () => setAttempt((value) => value + 1) };
     }
-    function useHostPhase() {
+    function useHostPhase(store) {
       const [phase, setPhase] = (0, import_react.useState)("idle");
+      const pacerRef = (0, import_react.useRef)(null);
       (0, import_react.useEffect)(() => {
         if (typeof EventSource === "undefined") return void 0;
         let source;
@@ -812,18 +884,26 @@ window.__ModuleLoader__.load({
         } catch {
           return void 0;
         }
+        const pacer = createPhasePacer(setPhase, () => store.get().workEverySec * 1e3);
+        pacerRef.current = pacer;
+        const unsubscribe = store.subscribe(pacer.refresh);
         source.onmessage = (event) => {
           try {
             const payload = JSON.parse(event.data);
             if (["idle", "thinking", "tool", "waiting", "asking", "done", "failed"].includes(payload?.phase)) {
-              setPhase(payload.phase);
+              pacer.update(payload.phase);
             }
           } catch {
           }
         };
-        return () => source.close();
-      }, []);
-      return phase;
+        return () => {
+          source.close();
+          unsubscribe();
+          pacer.dispose();
+          pacerRef.current = null;
+        };
+      }, [store]);
+      return [phase, pacerRef];
     }
     var imageCache = /* @__PURE__ */ new Map();
     var maskCache = /* @__PURE__ */ new Map();
@@ -947,6 +1027,7 @@ window.__ModuleLoader__.load({
         reduceMotion: settings.reduceMotion,
         idleRotation: settings.idleRotation,
         idleEverySec: settings.idleEverySec,
+        workEverySec: settings.workEverySec,
         fidgetEnabled: settings.fidgetEnabled,
         fidgetEverySec: settings.fidgetEverySec
       };
@@ -1027,6 +1108,7 @@ window.__ModuleLoader__.load({
       const update = (patch) => store.update(patch);
       const sizeLimit = SETTINGS_LIMITS.size;
       const idleLimit = SETTINGS_LIMITS.idleEverySec;
+      const workLimit = SETTINGS_LIMITS.workEverySec;
       const fidgetLimit = SETTINGS_LIMITS.fidgetEverySec;
       const fadeLimit = SETTINGS_LIMITS.oldPoseOpacity;
       return (0, import_react.createElement)(
@@ -1062,6 +1144,16 @@ window.__ModuleLoader__.load({
         (0, import_react.createElement)(
           "div",
           { className: "nsp-settings-card" },
+          (0, import_react.createElement)(SettingsRange, {
+            id: "nsp-setting-work-every",
+            label: t("settings.workEvery"),
+            hint: t("settings.workHint"),
+            value: settings.workEverySec,
+            min: workLimit.min,
+            max: workLimit.max,
+            unit: t("unit.sec"),
+            onChange: (value) => update({ workEverySec: value })
+          }),
           (0, import_react.createElement)(SettingsToggle, {
             id: "nsp-setting-idle",
             label: t("settings.idle"),
@@ -1165,7 +1257,7 @@ window.__ModuleLoader__.load({
     function ActivePet({ manifest, store, t, locale, retry }) {
       const settings = useStore(store);
       useLocaleSnapshot(locale);
-      const hostPhase = useHostPhase();
+      const [hostPhase, phasePacer] = useHostPhase(store);
       const viewport = useViewport();
       const prefersReducedMotion = usePrefersReducedMotion();
       const reduceMotion = settings.reduceMotion || prefersReducedMotion;
@@ -1192,6 +1284,7 @@ window.__ModuleLoader__.load({
       const [mask, setMask] = (0, import_react.useState)({ poseId: null, runs: null });
       const [poseError, setPoseError] = (0, import_react.useState)(false);
       const poseIdRef = (0, import_react.useRef)(poseId);
+      const pickIdlePose = (0, import_react.useMemo)(() => createIdlePosePicker(), [manifest]);
       const displayGroupRef = (0, import_react.useRef)(displayGroup);
       const hostPhaseRef = (0, import_react.useRef)(hostPhase);
       const manualSleepRef = (0, import_react.useRef)(manualSleep);
@@ -1230,7 +1323,7 @@ window.__ModuleLoader__.load({
         }, BUBBLE_MS);
       };
       const choosePose = (groupName, avoid = poseIdRef.current) => {
-        const id = poseForGroup(manifest, groupName, { avoid, random: Math.random });
+        const id = groupName === "idle" ? pickIdlePose(manifest, avoid) : poseForGroup(manifest, groupName, { avoid, random: Math.random });
         if (id !== void 0) {
           poseIdRef.current = id;
           setPoseId(id);
@@ -1333,6 +1426,7 @@ window.__ModuleLoader__.load({
         const group = groupForPhase(manifest, hostPhase);
         setDisplayGroup(group);
         choosePose(group);
+        phasePacer.current?.markShown(hostPhase);
       }, [manualSleep, reactionActive, hostPhase, manifest]);
       (0, import_react.useEffect)(() => {
         if (previousPhaseRef.current === hostPhase) return;
@@ -1383,7 +1477,6 @@ window.__ModuleLoader__.load({
         dragging,
         hostPhase,
         displayGroup,
-        poseId,
         manifest
       ]);
       (0, import_react.useEffect)(() => {
@@ -1706,10 +1799,34 @@ window.__ModuleLoader__.load({
       const settings = useStore(store);
       useLocaleSnapshot(locale);
       const [restoreNotice, setRestoreNotice] = (0, import_react.useState)(false);
-      const [desktopPhase, setDesktopPhase] = (0, import_react.useState)(
-        settings.desktopMode && settings.visible ? "checking" : "inline"
-      );
+      const [desktopPhase, setDesktopPhase] = (0, import_react.useState)("checking");
+      const [preferenceReady, setPreferenceReady] = (0, import_react.useState)(false);
       const wasVisibleRef = (0, import_react.useRef)(settings.visible);
+      (0, import_react.useEffect)(() => {
+        let cancelled = false;
+        let timer;
+        const initial = store.get();
+        const restore = async () => {
+          try {
+            const response = await fetch(`${apiBase()}/desktop`, { credentials: "same-origin", cache: "no-store" });
+            if (!response.ok) throw new Error("desktop-status-failed");
+            const { preference } = await response.json();
+            const current = store.get();
+            if (!cancelled && preference && current.desktopMode === initial.desktopMode && current.visible === initial.visible) {
+              store.update(preference);
+            }
+          } catch {
+            if (!cancelled) timer = window.setTimeout(restore, 1e3);
+            return;
+          }
+          if (!cancelled) setPreferenceReady(true);
+        };
+        void restore();
+        return () => {
+          cancelled = true;
+          if (timer !== void 0) window.clearTimeout(timer);
+        };
+      }, [store]);
       (0, import_react.useEffect)(() => {
         const wasVisible = wasVisibleRef.current;
         wasVisibleRef.current = settings.visible;
@@ -1722,6 +1839,7 @@ window.__ModuleLoader__.load({
         return void 0;
       }, [settings.visible]);
       (0, import_react.useEffect)(() => {
+        if (!preferenceReady) return void 0;
         let cancelled = false;
         let timer;
         const desiredDesktop = settings.desktopMode && settings.visible;
@@ -1732,6 +1850,7 @@ window.__ModuleLoader__.load({
             headers: { "content-type": "application/json" },
             body: JSON.stringify({
               action,
+              preference: { desktopMode: settings.desktopMode, visible: settings.visible },
               ...includeSettings ? { settings: desktopWindowSettings(settings) } : {}
             })
           });
@@ -1741,7 +1860,7 @@ window.__ModuleLoader__.load({
           } catch {
             value = null;
           }
-          if (!response.ok) throw new Error("desktop-action-failed");
+          if (!response.ok && !(response.status === 503 && value?.running === false)) throw new Error("desktop-action-failed");
           return value;
         };
         const sleep = (ms) => new Promise((resolve) => {
@@ -1750,52 +1869,51 @@ window.__ModuleLoader__.load({
         const sync = async () => {
           if (desiredDesktop) {
             setDesktopPhase("starting");
-            try {
-              const opened = await request("open", true);
-              if (cancelled) return;
-              if (!opened?.ok || opened.supported === false || !opened.running) {
-                setDesktopPhase("fallback");
-                return;
-              }
-            } catch {
-              if (!cancelled) setDesktopPhase("fallback");
-              return;
-            }
-            setDesktopPhase("desktop");
             while (!cancelled) {
-              await sleep(2e3);
-              if (cancelled) return;
               try {
-                const response = await fetch(`${apiBase()}/desktop`, {
-                  credentials: "same-origin",
-                  cache: "no-store"
-                });
-                if (!response.ok) throw new Error("desktop-status-failed");
-                const current = await response.json();
+                const opened = await request("open", true);
                 if (cancelled) return;
-                if (!current?.running) {
+                if (opened?.running === false) {
                   setDesktopPhase("fallback");
                   return;
                 }
+                if (opened?.running !== true) throw new Error("desktop-status-unknown");
+                setDesktopPhase("desktop");
+                while (!cancelled) {
+                  await sleep(2e3);
+                  if (cancelled) return;
+                  try {
+                    const response = await fetch(`${apiBase()}/desktop`, { credentials: "same-origin", cache: "no-store" });
+                    if (!response.ok) continue;
+                    const current = await response.json();
+                    if (cancelled) return;
+                    if (current.running === false) {
+                      if (current.lastExit?.code === 75) break;
+                      setDesktopPhase("fallback");
+                      return;
+                    }
+                  } catch {
+                  }
+                }
               } catch {
-                if (!cancelled) setDesktopPhase("fallback");
-                return;
+                if (cancelled) return;
               }
+              if (!cancelled) await sleep(1e3);
             }
           } else {
             setDesktopPhase("stopping");
-            let closed = null;
-            try {
-              closed = await request("close", false);
-            } catch {
-              closed = null;
+            while (!cancelled) {
+              try {
+                const closed = await request("close", false);
+                if (cancelled) return;
+                if (closed?.running === false) {
+                  setDesktopPhase("inline");
+                  return;
+                }
+              } catch {
+              }
+              if (!cancelled) await sleep(1e3);
             }
-            if (cancelled) return;
-            if (closed?.running) {
-              setDesktopPhase("stopping");
-              return;
-            }
-            setDesktopPhase("inline");
           }
         };
         void sync();
@@ -1803,7 +1921,7 @@ window.__ModuleLoader__.load({
           cancelled = true;
           if (timer !== void 0) window.clearTimeout(timer);
         };
-      }, [settings.desktopMode, settings.visible]);
+      }, [preferenceReady, settings.desktopMode, settings.visible]);
       if (!settings.visible) {
         if (!restoreNotice) return null;
         return (0, import_react.createElement)(
@@ -1830,7 +1948,7 @@ window.__ModuleLoader__.load({
           )
         );
       }
-      if (desktopPhase === "checking" || desktopPhase === "starting" || desktopPhase === "desktop" || desktopPhase === "stopping" || settings.desktopMode && desktopPhase === "inline") return null;
+      if (!preferenceReady || desktopPhase === "checking" || desktopPhase === "starting" || desktopPhase === "desktop" || desktopPhase === "stopping" || settings.desktopMode && desktopPhase === "inline") return null;
       return (0, import_react.createElement)(OverlayContent, { store, t, locale });
     }
     function OverlayContent({ store, t, locale }) {

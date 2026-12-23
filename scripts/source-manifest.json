@@ -7,8 +7,8 @@
     "width": 1254,
     "height": 1254,
     "mode": "RGBA PNG",
-    "sha256": "2a46a90c99bfe4340ae4e08b5a6a3381e7ef43ebf8aa156bcabcfd53d9f508e0",
-    "bytes": 1750631,
+    "sha256": "0f4c97ddae37b197b50bb48f182cf8b372cc17d7967b179edb1483275893bcdd",
+    "bytes": 1705763,
     "alpha_bbox": [
       137,
       20,
@@ -143,8 +143,8 @@
     "width": 1254,
     "height": 1254,
     "mode": "RGBA PNG",
-    "sha256": "7c38e73eb14c1ca3784401721df5d84f4af3021eb07f5eac14345d389c8e044c",
-    "bytes": 1804348,
+    "sha256": "7c07ce37ccc80846c48f165ebc68f00d2341d90a02a1a7c3b936009ecc4ee5c9",
+    "bytes": 1726835,
     "alpha_bbox": [
       65,
       10,
@@ -177,8 +177,8 @@
     "width": 1254,
     "height": 1254,
     "mode": "RGBA PNG",
-    "sha256": "c234c8b1f76ea8b91dbbb4576cc96f5169987b068f920acc045705188f43fd0b",
-    "bytes": 1827679,
+    "sha256": "f4d12401ba4ad92380a09eac064540ea47419d4b9d9b8f86e550f7ae9be23fa1",
+    "bytes": 1751437,
     "alpha_bbox": [
       118,
       15,
@@ -296,13 +296,13 @@
     "width": 1254,
     "height": 1254,
     "mode": "RGBA PNG",
-    "sha256": "3d6941ff94e919119539a8537085fe7a8ef3094b95c6a94d38898eff91f5429d",
-    "bytes": 2175119,
+    "sha256": "6061499320df2b66d3950bc6ce9a363cd219174cb64bbb1614dff971a27a6902",
+    "bytes": 1904378,
     "alpha_bbox": [
       123,
       6,
       1132,
-      1246
+      1245
     ]
   },
   {
@@ -381,8 +381,8 @@
     "width": 1254,
     "height": 1254,
     "mode": "RGBA PNG",
-    "sha256": "dfe122f97187fa7e3ce60ef6c6c2f8ff8369859482c0d02a38ac2e496fce33d2",
-    "bytes": 1842426,
+    "sha256": "367c538fa10a4831d6c2eedb32d2607fce355903f297b1f4a0179de22ab1a51a",
+    "bytes": 1753028,
     "alpha_bbox": [
       121,
       14,
@@ -415,11 +415,11 @@
     "width": 1254,
     "height": 1254,
     "mode": "RGBA PNG",
-    "sha256": "20e6e99829790fc3cd1e75dedc4c98705797d75dbf397daf60c042ba1205f721",
-    "bytes": 2011602,
+    "sha256": "298dc889af32e78f3196c951847a57a6a8645bf9ef79c448b5c840386d563611",
+    "bytes": 1522413,
     "alpha_bbox": [
       121,
-      17,
+      18,
       1136,
       1237
     ]
@@ -432,12 +432,12 @@
     "width": 1254,
     "height": 1254,
     "mode": "RGBA PNG",
-    "sha256": "54dda89c16e63451440eab156ceb623d2a59f1f97c2178c5c343219d5ebbd54a",
-    "bytes": 2135596,
+    "sha256": "94453aadb8b2024c49d0433617374d8678e18c48d703e3b02866c9c9e452f92f",
+    "bytes": 1840692,
     "alpha_bbox": [
-      148,
+      149,
       36,
-      1109,
+      1108,
       1231
     ]
   },
@@ -466,13 +466,13 @@
     "width": 1254,
     "height": 1254,
     "mode": "RGBA PNG",
-    "sha256": "d7f65a82549a7ab41a34d74e8e936bac584cff103b2592acf9120a615ab14979",
-    "bytes": 2438242,
+    "sha256": "88570b24e7e8d773a324a18f2850bfb970a82b24808fc33c86d86163788c5260",
+    "bytes": 2087085,
     "alpha_bbox": [
       114,
-      17,
+      18,
       1139,
-      1236
+      1235
     ]
   },
   {
@@ -483,8 +483,8 @@
     "width": 1254,
     "height": 1254,
     "mode": "RGBA PNG",
-    "sha256": "8e61a93f41b49fcd5df3a13f141a124328b1f41186f51e1cb30ffec21ab1f021",
-    "bytes": 1942729,
+    "sha256": "0c41a0f0c6f5d1317aa07142b4486e30ce9bf91772a8bdebad8424530e9c25be",
+    "bytes": 1845192,
     "alpha_bbox": [
       37,
       19,
@@ -500,11 +500,11 @@
     "width": 1254,
     "height": 1254,
     "mode": "RGBA PNG",
-    "sha256": "0ed509091371e0cedf2a64f7bc7f0be1e52cc14218ca5caccd799043abe7f12a",
-    "bytes": 1054036,
+    "sha256": "e67919aa2616496154ebd6420b1031d20911a15674a47590f0ec44b9657ea315",
+    "bytes": 946669,
     "alpha_bbox": [
-      338,
-      10,
+      339,
+      11,
       889,
       1237
     ]
@@ -534,12 +534,12 @@
     "width": 1254,
     "height": 1254,
     "mode": "RGBA PNG",
-    "sha256": "75a1e1e600a7ed05eb0bbb996e3458cb3f816b68939a471475e546e0306e10da",
-    "bytes": 1543958,
+    "sha256": "462769195a7f8889cd68f25cb7d5d6189c0a6c174ffdb1dc9571b0d9cab7a4c4",
+    "bytes": 1299658,
     "alpha_bbox": [
       263,
-      12,
-      941,
+      13,
+      940,
       1231
     ]
   },
@@ -551,8 +551,8 @@
     "width": 1254,
     "height": 1254,
     "mode": "RGBA PNG",
-    "sha256": "e2279f8bcc764f3a42a89c55fe5b6e174f1695fd1d2ec6681cfe4c20ecfc0f5c",
-    "bytes": 1199727,
+    "sha256": "bfa3d30ce078e229038c9ab837d3075ceb28fda96d6b6f20d782b3b42c178b2a",
+    "bytes": 1102144,
     "alpha_bbox": [
       256,
       6,

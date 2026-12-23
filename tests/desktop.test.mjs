@@ -1,17 +1,26 @@
 import assert from 'node:assert/strict'
-import { readFileSync } from 'node:fs'
+import { readFileSync, mkdtempSync, rmSync } from 'node:fs'
 import { createServer } from 'node:http'
 import { join } from 'node:path'
+import { tmpdir } from 'node:os'
+import { EventEmitter } from 'node:events'
+import { PassThrough } from 'node:stream'
 import { after, test } from 'node:test'
 import { ActivityHub } from '../lib/activity.js'
 import { createDesktopRoutes } from '../lib/desktop-routes.js'
+import { createDesktopController } from '../lib/desktop-controller.js'
 
 const root = new URL('..', import.meta.url).pathname
 const manifest = JSON.parse(readFileSync(join(root, 'manifest.json'), 'utf8'))
 const hub = new ActivityHub()
 const token = 'a'.repeat(48)
+let savedPreference = null
 const fake = {
   token,
+  preference: {
+    read: () => savedPreference,
+    save(value) { if (value) savedPreference = value },
+  },
   running: false,
   openedSettings: null,
   status() {
@@ -88,13 +97,13 @@ test('desktop control API reads status and opens/closes the helper', async () =>
   const initial = await fetch(`${base}/api/night-sky-pet/desktop`)
   assert.equal(initial.status, 200)
   assert.deepEqual(await initial.json(), {
-    ok: true, supported: true, running: false, pid: null, error: null,
+    ok: true, supported: true, running: false, pid: null, error: null, preference: null,
   })
 
   const opened = await fetch(`${base}/api/night-sky-pet/desktop`, {
     method: 'POST',
     headers: { 'content-type': 'application/json' },
-    body: JSON.stringify({ action: 'open', settings: { size: 360, oldPoseOpacity: 30 } }),
+    body: JSON.stringify({ action: 'open', preference: { desktopMode: true, visible: true }, settings: { size: 360, oldPoseOpacity: 30 } }),
   })
   assert.equal(opened.status, 200)
   assert.equal((await opened.json()).running, true)
@@ -104,22 +113,82 @@ test('desktop control API reads status and opens/closes the helper', async () =>
   const closed = await fetch(`${base}/api/night-sky-pet/desktop`, {
     method: 'POST',
     headers: { 'content-type': 'application/json' },
-    body: JSON.stringify({ action: 'close' }),
+    body: JSON.stringify({ action: 'close', preference: { desktopMode: false, visible: true } }),
   })
   assert.equal(closed.status, 200)
   assert.equal((await closed.json()).running, false)
   assert.equal(fake.running, false)
+  const restored = await fetch(`${base}/api/night-sky-pet/desktop`)
+  assert.deepEqual((await restored.json()).preference, { desktopMode: false, visible: true })
 })
 
 test('desktop session entry assets exist and entry config is passed in the URL', () => {
   assert.match(readFileSync(join(root, 'desktop', 'main.cjs'), 'utf8'), /setIgnoreMouseEvents/)
   assert.match(readFileSync(join(root, 'desktop', 'main.cjs'), 'utf8'), /setAlwaysOnTop/)
   assert.match(readFileSync(join(root, 'src', 'desktop.js'), 'utf8'), /window\.nightSkyPetDesktop/)
+  const main = readFileSync(join(root, 'desktop', 'main.cjs'), 'utf8')
+  assert.match(main, /app\.requestSingleInstanceLock\(\)/)
+  assert.match(main, /process\.stdin\.once\('end', quitWithOwner\)/)
+})
+
+test('display preference survives a new Host and native launches are serialized', async () => {
+  const temp = mkdtempSync(join(tmpdir(), 'nsp-controller-test-'))
+  const children = []
+  const options = {
+    root, origin: 'http://127.0.0.1:12345',
+    env: { DSH_HOME: temp, DSH_PROFILE_DIR: temp, NIGHT_SKY_PET_ELECTRON: process.execPath },
+    spawnProcess(_exe, _args, config) {
+      assert.equal(config.stdio[0], 'pipe')
+      assert.equal(config.env.NIGHT_SKY_PET_WATCH_PARENT, '1')
+      const child = new EventEmitter()
+      child.stdin = new PassThrough()
+      child.pid = 100 + children.length
+      child.kill = () => { setImmediate(() => child.emit('exit', 0, null)); return true }
+      children.push(child)
+      return child
+    },
+  }
+  const oldHost = createDesktopController(options)
+  const nextHost = createDesktopController({ ...options, origin: 'http://127.0.0.1:23456' })
+  try {
+    assert.equal(oldHost.preference.read(), null)
+    oldHost.preference.save({ desktopMode: false, visible: true })
+    assert.deepEqual(nextHost.preference.read(), { desktopMode: false, visible: true })
+    nextHost.preference.save({ desktopMode: true, visible: false })
+    assert.deepEqual(oldHost.preference.read(), { desktopMode: true, visible: false })
+    await oldHost.open({})
+    await oldHost.open({})
+    assert.equal(children.length, 1)
+    const closing = oldHost.close()
+    const reopening = oldHost.open({})
+    await closing
+    assert.equal(children[0].stdin.writableEnded, true)
+    assert.equal((await reopening).running, true)
+    assert.equal(children.length, 2)
+    const stopAgain = oldHost.close()
+    const staleOpen = oldHost.open({})
+    const finalClose = oldHost.close()
+    await Promise.all([stopAgain, finalClose])
+    assert.equal((await staleOpen).ok, false)
+    assert.equal(children.length, 2)
+    await oldHost.open({})
+    oldHost.dispose()
+    await oldHost.close()
+    assert.equal(children[2].stdin.writableEnded, true)
+    assert.equal((await oldHost.open({})).ok, false)
+    assert.deepEqual(nextHost.preference.read(), { desktopMode: true, visible: false })
+  } finally {
+    await oldHost.close()
+    await nextHost.close()
+    rmSync(temp, { recursive: true, force: true })
+  }
 })
 
 test('desktop mode is the single default display path and falls back to inline on failure', () => {
   const client = readFileSync(join(root, 'src', 'client.js'), 'utf8')
-  assert.match(client, /settings\.desktopMode && settings\.visible \? 'checking' : 'inline'/)
+  assert.match(client, /useState\('checking'\)/)
+  assert.match(client, /if \(!preferenceReady\) return undefined/)
+  assert.match(client, /store\.update\(preference\)/)
   assert.match(client, /setDesktopPhase\('starting'\)/)
   assert.match(client, /setDesktopPhase\('desktop'\)/)
   assert.match(client, /setDesktopPhase\('fallback'\)/)

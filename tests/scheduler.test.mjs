@@ -1,6 +1,32 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import { groupForPhase, pickPose, poseForGroup } from '../src/scheduler.js'
+import { createIdlePosePicker, groupForPhase, pickPose, poseForGroup } from '../src/scheduler.js'
+
+test('idle rotation covers all poses in each cycle without immediate repeats', () => {
+  const ids = Array.from({ length: 35 }, (_, i) => `pose-${i}`)
+  const manifest = { groups: { idle: ids } }
+  const pick = createIdlePosePicker(() => 0)
+  let current = ids[0]
+  for (let round = 0; round < 3; round++) {
+    const seen = new Set()
+    for (let i = 0; i < ids.length; i++) {
+      const next = pick(manifest, current)
+      assert.notEqual(next, current)
+      seen.add(next)
+      current = next
+    }
+    assert.deepEqual([...seen].sort(), [...ids].sort())
+  }
+})
+
+test('idle rotation resumes after an interaction without repeating the visible pose', () => {
+  const manifest = { groups: { idle: ['a', 'b', 'c'] } }
+  const pick = createIdlePosePicker(() => 0)
+  assert.equal(pick(manifest), 'a')
+  assert.equal(pick(manifest, 'a'), 'b')
+  // A temporary reaction has already displayed the last unvisited pose.
+  assert.equal(pick(manifest, 'c'), 'a')
+})
 
 test('weighted selection is deterministic for a supplied random source', () => {
   const group = ['a', 'b']

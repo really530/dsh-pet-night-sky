@@ -6,7 +6,8 @@ import {
   useRef,
   useState,
 } from 'react'
-import { groupForPhase, poseForGroup } from './scheduler.js'
+import { createIdlePosePicker, groupForPhase, poseForGroup } from './scheduler.js'
+import { createPhasePacer } from './phase-pacer.js'
 import {
   DEFAULT_SETTINGS,
   SETTINGS_LIMITS,
@@ -56,7 +57,12 @@ function poseUrl(pose) {
 
 function useStore(store) {
   const [state, setState] = useState(() => store.get())
-  useEffect(() => store.subscribe(() => setState(store.get())), [store])
+  useEffect(() => {
+    const refresh = () => setState(store.get())
+    const dispose = store.subscribe(refresh)
+    refresh()
+    return dispose
+  }, [store])
   return state
 }
 
@@ -126,8 +132,9 @@ function useManifest() {
   return { ...state, retry: () => setAttempt((value) => value + 1) }
 }
 
-function useHostPhase() {
+function useHostPhase(store) {
   const [phase, setPhase] = useState('idle')
+  const pacerRef = useRef(null)
   useEffect(() => {
     if (typeof EventSource === 'undefined') return undefined
     let source
@@ -136,20 +143,28 @@ function useHostPhase() {
     } catch {
       return undefined
     }
+    const pacer = createPhasePacer(setPhase, () => store.get().workEverySec * 1000)
+    pacerRef.current = pacer
+    const unsubscribe = store.subscribe(pacer.refresh)
     source.onmessage = (event) => {
       try {
         const payload = JSON.parse(event.data)
         if (['idle', 'thinking', 'tool', 'waiting', 'asking', 'done', 'failed']
           .includes(payload?.phase)) {
-          setPhase(payload.phase)
+          pacer.update(payload.phase)
         }
       } catch {
         // Ignore a malformed frame; native EventSource reconnect handles loss.
       }
     }
-    return () => source.close()
-  }, [])
-  return phase
+    return () => {
+      source.close()
+      unsubscribe()
+      pacer.dispose()
+      pacerRef.current = null
+    }
+  }, [store])
+  return [phase, pacerRef]
 }
 
 const imageCache = new Map()
@@ -269,6 +284,7 @@ function desktopWindowSettings(settings) {
     reduceMotion: settings.reduceMotion,
     idleRotation: settings.idleRotation,
     idleEverySec: settings.idleEverySec,
+    workEverySec: settings.workEverySec,
     fidgetEnabled: settings.fidgetEnabled,
     fidgetEverySec: settings.fidgetEverySec,
   }
@@ -352,6 +368,7 @@ function SettingsSection({ store, t, locale }) {
   const update = (patch) => store.update(patch)
   const sizeLimit = SETTINGS_LIMITS.size
   const idleLimit = SETTINGS_LIMITS.idleEverySec
+  const workLimit = SETTINGS_LIMITS.workEverySec
   const fidgetLimit = SETTINGS_LIMITS.fidgetEverySec
   const fadeLimit = SETTINGS_LIMITS.oldPoseOpacity
 
@@ -380,6 +397,16 @@ function SettingsSection({ store, t, locale }) {
       }),
     ),
     h('div', { className: 'nsp-settings-card' },
+      h(SettingsRange, {
+        id: 'nsp-setting-work-every',
+        label: t('settings.workEvery'),
+        hint: t('settings.workHint'),
+        value: settings.workEverySec,
+        min: workLimit.min,
+        max: workLimit.max,
+        unit: t('unit.sec'),
+        onChange: (value) => update({ workEverySec: value }),
+      }),
       h(SettingsToggle, {
         id: 'nsp-setting-idle',
         label: t('settings.idle'),
@@ -477,7 +504,7 @@ function OverlayNotice({ t, busy, retry }) {
 function ActivePet({ manifest, store, t, locale, retry }) {
   const settings = useStore(store)
   useLocaleSnapshot(locale)
-  const hostPhase = useHostPhase()
+  const [hostPhase, phasePacer] = useHostPhase(store)
   const viewport = useViewport()
   const prefersReducedMotion = usePrefersReducedMotion()
   const reduceMotion = settings.reduceMotion || prefersReducedMotion
@@ -506,6 +533,7 @@ function ActivePet({ manifest, store, t, locale, retry }) {
   const [poseError, setPoseError] = useState(false)
 
   const poseIdRef = useRef(poseId)
+  const pickIdlePose = useMemo(() => createIdlePosePicker(), [manifest])
   const displayGroupRef = useRef(displayGroup)
   const hostPhaseRef = useRef(hostPhase)
   const manualSleepRef = useRef(manualSleep)
@@ -548,7 +576,9 @@ function ActivePet({ manifest, store, t, locale, retry }) {
   }
 
   const choosePose = (groupName, avoid = poseIdRef.current) => {
-    const id = poseForGroup(manifest, groupName, { avoid, random: Math.random })
+    const id = groupName === 'idle'
+      ? pickIdlePose(manifest, avoid)
+      : poseForGroup(manifest, groupName, { avoid, random: Math.random })
     if (id !== undefined) {
       poseIdRef.current = id
       setPoseId(id)
@@ -675,6 +705,7 @@ function ActivePet({ manifest, store, t, locale, retry }) {
     const group = groupForPhase(manifest, hostPhase)
     setDisplayGroup(group)
     choosePose(group)
+    phasePacer.current?.markShown(hostPhase)
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [manualSleep, reactionActive, hostPhase, manifest])
 
@@ -730,7 +761,7 @@ function ActivePet({ manifest, store, t, locale, retry }) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [
     settings.fidgetEnabled, settings.fidgetEverySec, manualSleep, reactionActive,
-    reduceMotion, dragging, hostPhase, displayGroup, poseId, manifest,
+    reduceMotion, dragging, hostPhase, displayGroup, manifest,
   ])
 
   useEffect(() => {
@@ -1075,10 +1106,36 @@ function OverlayRoot({ store, t, locale }) {
   const settings = useStore(store)
   useLocaleSnapshot(locale)
   const [restoreNotice, setRestoreNotice] = useState(false)
-  const [desktopPhase, setDesktopPhase] = useState(
-    settings.desktopMode && settings.visible ? 'checking' : 'inline',
-  )
+  const [desktopPhase, setDesktopPhase] = useState('checking')
+  const [preferenceReady, setPreferenceReady] = useState(false)
   const wasVisibleRef = useRef(settings.visible)
+
+  useEffect(() => {
+    let cancelled = false
+    let timer
+    const initial = store.get()
+    const restore = async () => {
+      try {
+        const response = await fetch(`${apiBase()}/desktop`, { credentials: 'same-origin', cache: 'no-store' })
+        if (!response.ok) throw new Error('desktop-status-failed')
+        const { preference } = await response.json()
+        const current = store.get()
+        if (!cancelled && preference && current.desktopMode === initial.desktopMode && current.visible === initial.visible) {
+          store.update(preference)
+        }
+      } catch {
+        // Do not overwrite a saved mode with defaults during a slow startup.
+        if (!cancelled) timer = window.setTimeout(restore, 1000)
+        return
+      }
+      if (!cancelled) setPreferenceReady(true)
+    }
+    void restore()
+    return () => {
+      cancelled = true
+      if (timer !== undefined) window.clearTimeout(timer)
+    }
+  }, [store])
 
   useEffect(() => {
     const wasVisible = wasVisibleRef.current
@@ -1093,6 +1150,7 @@ function OverlayRoot({ store, t, locale }) {
   }, [settings.visible])
 
   useEffect(() => {
+    if (!preferenceReady) return undefined
     let cancelled = false
     let timer
     const desiredDesktop = settings.desktopMode && settings.visible
@@ -1103,6 +1161,7 @@ function OverlayRoot({ store, t, locale }) {
         headers: { 'content-type': 'application/json' },
         body: JSON.stringify({
           action,
+          preference: { desktopMode: settings.desktopMode, visible: settings.visible },
           ...(includeSettings ? { settings: desktopWindowSettings(settings) } : {}),
         }),
       })
@@ -1112,7 +1171,7 @@ function OverlayRoot({ store, t, locale }) {
       } catch {
         value = null
       }
-      if (!response.ok) throw new Error('desktop-action-failed')
+      if (!response.ok && !(response.status === 503 && value?.running === false)) throw new Error('desktop-action-failed')
       return value
     }
     const sleep = (ms) => new Promise((resolve) => {
@@ -1121,52 +1180,53 @@ function OverlayRoot({ store, t, locale }) {
     const sync = async () => {
       if (desiredDesktop) {
         setDesktopPhase('starting')
-        try {
-          const opened = await request('open', true)
-          if (cancelled) return
-          if (!opened?.ok || opened.supported === false || !opened.running) {
-            setDesktopPhase('fallback')
-            return
-          }
-        } catch {
-          if (!cancelled) setDesktopPhase('fallback')
-          return
-        }
-        setDesktopPhase('desktop')
         while (!cancelled) {
-          await sleep(2000)
-          if (cancelled) return
           try {
-            const response = await fetch(`${apiBase()}/desktop`, {
-              credentials: 'same-origin',
-              cache: 'no-store',
-            })
-            if (!response.ok) throw new Error('desktop-status-failed')
-            const current = await response.json()
+            const opened = await request('open', true)
             if (cancelled) return
-            if (!current?.running) {
+            if (opened?.running === false) {
               setDesktopPhase('fallback')
               return
             }
+            if (opened?.running !== true) throw new Error('desktop-status-unknown')
+            setDesktopPhase('desktop')
+            // A transient connection error does not mean the native window
+            // has closed. Never show the inline pet until confirmed stopped.
+            while (!cancelled) {
+              await sleep(2000)
+              if (cancelled) return
+              try {
+                const response = await fetch(`${apiBase()}/desktop`, { credentials: 'same-origin', cache: 'no-store' })
+                if (!response.ok) continue
+                const current = await response.json()
+                if (cancelled) return
+                if (current.running === false) {
+                  // Exit 75 means another native instance owns the lock.
+                  // Allow the previous Host time to finish shutting down.
+                  if (current.lastExit?.code === 75) break
+                  setDesktopPhase('fallback')
+                  return
+                }
+              } catch { /* Still unknown; keep the inline pet hidden. */ }
+            }
           } catch {
-            if (!cancelled) setDesktopPhase('fallback')
-            return
+            if (cancelled) return
           }
+          if (!cancelled) await sleep(1000)
         }
       } else {
         setDesktopPhase('stopping')
-        let closed = null
-        try {
-          closed = await request('close', false)
-        } catch {
-          closed = null
+        while (!cancelled) {
+          try {
+            const closed = await request('close', false)
+            if (cancelled) return
+            if (closed?.running === false) {
+              setDesktopPhase('inline')
+              return
+            }
+          } catch { /* Retry until native window closure is confirmed. */ }
+          if (!cancelled) await sleep(1000)
         }
-        if (cancelled) return
-        if (closed?.running) {
-          setDesktopPhase('stopping')
-          return
-        }
-        setDesktopPhase('inline')
       }
     }
     void sync()
@@ -1174,7 +1234,7 @@ function OverlayRoot({ store, t, locale }) {
       cancelled = true
       if (timer !== undefined) window.clearTimeout(timer)
     }
-  }, [settings.desktopMode, settings.visible])
+  }, [preferenceReady, settings.desktopMode, settings.visible])
 
   if (!settings.visible) {
     if (!restoreNotice) return null
@@ -1196,7 +1256,7 @@ function OverlayRoot({ store, t, locale }) {
       ),
     )
   }
-  if (desktopPhase === 'checking' || desktopPhase === 'starting' ||
+  if (!preferenceReady || desktopPhase === 'checking' || desktopPhase === 'starting' ||
       desktopPhase === 'desktop' || desktopPhase === 'stopping' ||
       (settings.desktopMode && desktopPhase === 'inline')) return null
   return h(OverlayContent, { store, t, locale })

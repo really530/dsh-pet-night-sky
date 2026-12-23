@@ -27,6 +27,16 @@ if (!pageUrl) {
   app.exit(1)
 }
 
+// One native pet per shared user-data directory, even across Host restarts.
+if (!app.requestSingleInstanceLock()) app.exit(75)
+
+if (process.env.NIGHT_SKY_PET_WATCH_PARENT === '1') {
+  const quitWithOwner = () => app.exit(0)
+  process.stdin.once('end', quitWithOwner)
+  process.stdin.once('error', quitWithOwner)
+  process.stdin.resume()
+}
+
 let win
 let ignoreMouse = true
 let drag = null
